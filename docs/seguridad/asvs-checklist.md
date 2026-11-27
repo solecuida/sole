@@ -2,7 +2,7 @@
 
 Objetivo del brief (sección 6.1): cumplimiento verificable del nivel 2, no certificación formal.
 
-**Aviso sobre la numeración.** Los requisitos están agrupados por capítulo y descritos con palabras propias. La numeración exacta de ASVS 5.0 (por ejemplo `V6.2.1`) no se confirmó contra el texto oficial: `[VERIFICAR numeración de ASVS 5.0]` en https://owasp.org/www-project-application-security-verification-standard/. Hasta entonces, cada fila se identifica por capítulo y descripción. La columna `Nivel` indica el nivel mínimo en que el requisito aplica según el criterio del proyecto, también `[VERIFICAR]`.
+**Aviso sobre la numeración.** Los requisitos están agrupados por capítulo y descritos con palabras propias. La versión vigente es ASVS 5.0.0 (30 de mayo de 2025) y el formato oficial de cada requisito es `v5.0.0-<capítulo>.<sección>.<requisito>`, por ejemplo `v5.0.0-1.2.5` (fuente: https://asvs.owasp.org/, verificado 2026-11-27). La numeración de cada fila de esta tabla sigue sin confirmarse contra el CSV oficial de 5.0.0: `[VERIFICAR numeración de ASVS 5.0]`. Hasta entonces, cada fila se identifica por capítulo y descripción. La columna `Nivel` indica el nivel mínimo en que el requisito aplica según el criterio del proyecto, también `[VERIFICAR]`.
 
 **Estados.** `Cumple` exige una ruta del repositorio como evidencia. `Pendiente` incluye lo que se comprueba solo en producción y lo que todavía no se construye. `No aplica` se justifica en la evidencia.
 

@@ -27,7 +27,7 @@ Prioridad P2. La persona cuidada ve en su propio teléfono lo que le toca hoy, s
 1. Un botón grande, siempre visible: "Pedir ayuda".
 2. Al tocarlo, una confirmación sencilla evita los toques accidentales: "¿Quieres pedir ayuda?", con "Sí, pedir ayuda" y "No".
 3. Al confirmar pasan tres cosas:
-   - **Se abre la llamada telefónica** (`tel:`) al contacto de emergencia de F9 o, si no hay ninguno, al **131 (SAMU)** `[VERIFICAR en fuente oficial]`. Es el camino confiable, porque usa la línea telefónica.
+   - **Se abre la llamada telefónica** (`tel:`) al contacto de emergencia de F9 o, si no hay ninguno, al **131 (SAMU)** (fuente: https://www.minsal.cl/autoridades-sanitarias-destacan-labor-del-servicio-de-atencion-medica-de-urgencia/, verificado 2026-11-27). Es el camino confiable, porque usa la línea telefónica.
    - **Además**, Sole envía una notificación urgente a la cuidadora y, si F16 existe, a los familiares que tengan activo ese aviso.
    - Queda registrado en el historial del círculo.
 4. La vista y la pantalla de configuración dicen, con estas palabras: "Sole no reemplaza a un servicio de emergencia y no puede garantizar que un aviso llegue."
@@ -64,5 +64,5 @@ Un enlace vencido, revocado o mal escrito muestra: "Este enlace ya no sirve. Pí
 
 ### Preguntas abiertas
 
-- El número 131 (SAMU) debe confirmarse en una fuente oficial del Ministerio de Salud antes del lanzamiento. Hasta entonces sigue marcado `[VERIFICAR]`.
+- El número 131 (SAMU) quedó confirmado en una fuente oficial del Ministerio de Salud: https://www.minsal.cl/autoridades-sanitarias-destacan-labor-del-servicio-de-atencion-medica-de-urgencia/ (verificado 2026-11-27).
 - Si hay varios contactos de emergencia, se llama al primero; el brief no dice si la persona debería poder elegir.
