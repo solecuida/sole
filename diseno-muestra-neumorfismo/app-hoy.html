@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sole — muestra neumórfica accesible (Hoy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f0e8da; --hueco:#e6dccb;
+  --tinta:#241f1a; --suave:#52483c; --tenue:#5e5242;
+  --acento:#86492a; --borde:#80705c; --foco:#6e3a1e;
+  --ok:#2a6335; --okbg:#dfeadb; --aviso:#6e4a00; --avisobg:#f3e4bf;
+  --luz:#ffffff; --sombra:#c9bba3;
+  --relieve:6px 6px 14px var(--sombra),-6px -6px 14px var(--luz);
+  --relieve-chico:3px 3px 8px var(--sombra),-3px -3px 8px var(--luz);
+  --hundido:inset 3px 3px 8px var(--sombra),inset -3px -3px 8px var(--luz);
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --titulo:"Fraunces",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:#d9cfbd;font-family:var(--sans);color:var(--tinta);line-height:1.45}
+.telefono{width:390px;max-width:100%;min-height:100vh;margin:0 auto;background:var(--fondo);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--borde)}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+button:focus-visible,a.btn:focus-visible,nav.rapida a:focus-visible{outline:3px solid var(--foco);outline-offset:3px;box-shadow:0 0 0 6px var(--fondo)}
+a{color:var(--acento);text-underline-offset:.2em;text-decoration-thickness:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;gap:.6rem}
+.logo{font-family:var(--titulo);font-size:1.7rem;line-height:1}
+.salir{font:700 1rem var(--sans);min-height:48px;padding:0 1.1rem;border-radius:14px;border:2px solid var(--borde);background:var(--fondo);color:var(--tinta);box-shadow:var(--relieve-chico)}
+.salir:active{box-shadow:var(--hundido);transform:translateY(2px);text-decoration:underline}
+main{flex:1;padding:.5rem 1rem 1.5rem;display:flex;flex-direction:column;gap:1.1rem}
+h1{font-size:1.9rem;line-height:1.15;margin:0}
+h2{font-size:1.3rem;margin:.4rem 0 0}
+h3{font-size:1.2rem;margin:0}
+p{margin:0}
+.largo{font-size:1.25rem}
+.muted{color:var(--suave);font-size:1rem}
+
+.aviso{border-radius:18px;padding:1rem;background:var(--avisobg);color:var(--aviso);border:2px solid var(--aviso);font-size:1rem}
+.aviso a{color:var(--aviso);font-weight:700}
+
+.progreso{background:var(--hueco);border-radius:18px;box-shadow:var(--hundido);padding:1rem}
+.barra{height:16px;border-radius:99px;background:var(--fondo);border:2px solid var(--borde);margin-top:.7rem;overflow:hidden}
+.barra i{display:block;height:100%;width:33%;background:var(--acento)}
+
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem}
+.item{background:var(--fondo);border-radius:20px;box-shadow:var(--relieve);padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.hora{font-size:1rem;color:var(--suave)}
+.hora b{color:var(--tinta);font-size:1.1rem}
+.chip{display:inline-block;margin-left:.5rem;padding:.1rem .6rem;border-radius:99px;border:2px solid var(--aviso);background:var(--avisobg);color:var(--aviso);font-size:.9rem;font-weight:700}
+.acciones{display:grid;grid-template-columns:1fr;gap:.7rem}
+.btn{font:700 1.1rem var(--sans);min-height:56px;padding:.6rem 1rem;border-radius:16px;border:2px solid var(--borde);background:var(--fondo);color:var(--tinta);box-shadow:var(--relieve-chico);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:center}
+.btn--hecho{background:var(--acento);color:#fff;border-color:var(--foco)}
+/* Pulsado: sombra hacia adentro + baja 2 px + etiqueta subrayada. */
+.btn:active,.btn[aria-pressed="true"]{box-shadow:var(--hundido);transform:translateY(2px);text-decoration:underline;text-underline-offset:.25em}
+.btn--hecho:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.12)}
+/* Resuelto: hundido + texto + marca de verificación. */
+.item--hecho{box-shadow:var(--hundido);background:var(--hueco)}
+.estado{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.estado strong{font-size:1.15rem;color:var(--ok)}
+.btn--ghost{min-height:48px;font-size:1rem;padding:0 1rem;box-shadow:none;background:transparent}
+
+.tip{background:var(--okbg);border:2px solid var(--ok);border-radius:20px;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.tip .tag{font-weight:700;color:var(--ok)}
+
+label{font-weight:700;display:block;margin-bottom:.4rem}
+input{width:100%;min-height:56px;font:1.1rem var(--sans);color:var(--tinta);background:var(--hueco);border:2px solid var(--borde);border-radius:14px;padding:0 1rem;box-shadow:var(--hundido)}
+input::placeholder{color:var(--tenue);opacity:1}
+
+nav.rapida{position:sticky;bottom:0;margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding:.7rem .7rem .9rem;background:var(--fondo);box-shadow:0 -6px 14px -6px var(--sombra);border-top:2px solid var(--borde)}
+nav.rapida a{min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.95rem;line-height:1.1;color:var(--tinta);text-decoration:none;border-radius:14px;border:2px solid var(--borde);box-shadow:var(--relieve-chico);background:var(--fondo)}
+/* Pantalla actual: hundido + subrayado grueso + color de acento. */
+nav.rapida a[aria-current="page"]{box-shadow:var(--hundido);background:var(--hueco);color:var(--acento);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="telefono">
+  <header class="top">
+    <span class="logo">Sole</span>
+    <button class="salir" type="button">Salir</button>
+  </header>
+
+  <main>
+    <div>
+      <h1>Hola, María</h1>
+      <p class="largo">Hoy acompañas a <strong>Rosa</strong>.</p>
+      <p class="muted">27 de noviembre de 2026</p>
+    </div>
+
+    <p class="aviso">Los avisos están desactivados: por ahora lo pendiente solo se ve aquí. <a href="#">Activar avisos</a></p>
+
+    <div class="progreso" role="group" aria-label="Avance del día">
+      <p class="largo"><strong>Vas 1 de 3 hoy.</strong> <span class="muted">Esta semana: 9 de 18.</span></p>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="1 de 3 tareas hechas"><i></i></div>
+    </div>
+
+    <section aria-labelledby="g-imp">
+      <h2 id="g-imp">Importante</h2>
+      <ul style="margin-top:.8rem">
+        <li class="item item--hecho">
+          <div><p class="hora"><b>08:00</b></p><h3>Pastilla de la mañana</h3><p class="muted">Con el desayuno</p></div>
+          <div class="estado"><strong>Hecho ✓</strong><button class="btn btn--ghost" type="button" aria-label="Cambiar Pastilla de la mañana">Cambiar</button></div>
+        </li>
+        <li class="item">
+          <div><p class="hora"><b>13:00</b><span class="chip">Atrasado</span></p><h3>Pastilla del almuerzo</h3><p class="muted">Después de comer</p></div>
+          <div class="acciones">
+            <button class="btn btn--hecho" type="button">Hecho</button>
+            <button class="btn" type="button">No se pudo</button>
+            <button class="btn" type="button">Posponer</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="g-nor">
+      <h2 id="g-nor">Normal</h2>
+      <ul style="margin-top:.8rem">
+        <li class="item">
+          <div><p class="hora"><b>17:00</b></p><h3>Caminata corta por la cuadra</h3></div>
+          <div class="acciones">
+            <button class="btn btn--hecho" type="button">Hecho</button>
+            <button class="btn" type="button">No se pudo</button>
+            <button class="btn" type="button">Posponer</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="tip" aria-label="Sugerencia del día">
+      <p class="tag">Una idea para hoy</p>
+      <p>Poner su música de siempre durante la tarde suele calmar el ambiente.</p>
+      <button class="btn" type="button">Agregar a Hoy</button>
+    </section>
+
+    <section aria-labelledby="g-prox">
+      <h2 id="g-prox">Próximos días</h2>
+      <ul style="margin-top:.8rem">
+        <li class="item"><p class="muted">28 de noviembre de 2026 · 10:30 · Control o cita</p><h3>Control en el CESFAM</h3></li>
+      </ul>
+    </section>
+
+    <div>
+      <label for="nota">Nota rápida (ejemplo de campo)</label>
+      <input id="nota" type="text" placeholder="Escribe algo para recordar">
+    </div>
+  </main>
+
+  <nav class="rapida" aria-label="Secciones">
+    <a href="#" aria-current="page">Hoy</a>
+    <a href="#">Tareas</a>
+    <a href="#">Calendario</a>
+    <a href="#">Más</a>
+  </nav>
+</div>
+</body>
+</html>

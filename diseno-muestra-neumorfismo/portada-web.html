@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sole — muestra neumórfica accesible (portada)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Courier+Prime:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f0e8da; --hueco:#e6dccb;
+  --tinta:#241f1a; --suave:#52483c; --tenue:#5e5242;
+  --acento:#86492a; --borde:#80705c; --foco:#6e3a1e;
+  --luz:#ffffff; --sombra:#c9bba3;
+  --relieve: 7px 7px 16px var(--sombra), -7px -7px 16px var(--luz);
+  --relieve-chico: 4px 4px 9px var(--sombra), -4px -4px 9px var(--luz);
+  --hundido: inset 4px 4px 9px var(--sombra), inset -4px -4px 9px var(--luz);
+  --titulo:"Fraunces","Iowan Old Style",Georgia,serif;
+  --texto:"Newsreader","Iowan Old Style",Georgia,serif;
+  --maquina:"Courier Prime","Courier New",monospace;
+  --manuscrita:"Caveat","Segoe Script",cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--texto);font-size:1.25rem;line-height:1.7;overflow-wrap:break-word}
+a{color:var(--acento);text-underline-offset:.18em;text-decoration-thickness:2px}
+a:hover{color:var(--foco)}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.btn:focus-visible,.card a:focus-visible,nav a:focus-visible{outline:3px solid var(--foco);outline-offset:4px;box-shadow:0 0 0 7px var(--fondo)}
+h1,h2,h3{font-family:var(--titulo);font-weight:500;font-variation-settings:"SOFT" 40,"WONK" 1;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.4rem + 4vw,3.7rem);margin:0 0 1.2rem;line-height:1.04}
+h2{font-size:clamp(1.7rem,1.3rem + 1.3vw,2.15rem);margin:3.6rem 0 1rem}
+h3{font-size:1.4rem;margin:0 0 .5rem}
+p{margin:0 0 1.3rem}
+.saltar{position:absolute;left:1rem;top:-5rem;background:var(--tinta);color:#fff;padding:.8rem 1.2rem;border-radius:12px;z-index:9}
+.saltar:focus{top:1rem}
+.pagina{max-width:46rem;margin:0 auto;padding:0 1.4rem}
+
+.masthead{padding:1.3rem 1.4rem 1.6rem}
+.masthead__in{max-width:72rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
+.marca{font-family:var(--titulo);font-size:1.9rem;line-height:1;color:var(--tinta);text-decoration:none;font-weight:500}
+.marca small{display:block;font-family:var(--maquina);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);margin-top:.5rem}
+nav{display:flex;flex-wrap:wrap;gap:.8rem}
+nav a{font-family:var(--maquina);font-size:1rem;color:var(--suave);text-decoration:none;min-height:48px;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:999px;border:2px solid var(--borde);background:var(--fondo);box-shadow:var(--relieve-chico)}
+nav a:hover{color:var(--acento)}
+/* Página actual: hundido + subrayado + peso (no solo sombra). */
+nav a[aria-current="page"]{box-shadow:var(--hundido);background:var(--hueco);color:var(--tinta);font-weight:700;text-decoration:underline;text-decoration-color:var(--acento);text-decoration-thickness:2px;text-underline-offset:.25em}
+
+.btn{font:700 1.2rem var(--maquina);min-height:56px;padding:.8rem 1.8rem;border-radius:16px;border:2px solid var(--borde);background:var(--fondo);color:var(--tinta);box-shadow:var(--relieve-chico);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn--principal{background:var(--acento);color:#fff;border-color:var(--foco)}
+/* Pulsado: sombra hacia adentro + baja 2 px + etiqueta subrayada. */
+.btn:active,.btn[aria-pressed="true"]{box-shadow:var(--hundido);transform:translateY(2px);text-decoration:underline;text-underline-offset:.25em}
+.btn--principal:active{box-shadow:inset 4px 4px 9px rgba(0,0,0,.45),inset -2px -2px 6px rgba(255,255,255,.12)}
+
+.epigrafe{font-family:var(--maquina);font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin:0 0 1.5rem}
+.bajada{font-size:1.4rem;line-height:1.55;color:var(--suave);margin-bottom:1.8rem}
+.fecha{font-family:var(--maquina);font-size:1rem;color:var(--tenue);margin:0 0 1rem}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin:2rem 0 2.6rem}
+.tenue{color:var(--tenue);font-size:1.05rem}
+
+.hoja{background:var(--fondo);border-radius:28px;box-shadow:var(--relieve);padding:clamp(1.6rem,4vw,3.2rem);margin:1rem 0 3rem}
+.hoja>p:first-of-type::first-letter{float:left;font-family:var(--titulo);font-size:3.9em;line-height:.76;color:var(--acento);padding:.06em .09em 0 0}
+.destacado{font-family:var(--titulo);font-style:italic;font-size:1.55rem;line-height:1.4;margin:2.4rem 0;padding:1.3rem 1.5rem;border-radius:18px;background:var(--hueco);box-shadow:var(--hundido);border-left:5px solid var(--acento)}
+.aparte{font-family:var(--maquina);font-size:1.05rem;line-height:1.6;color:var(--suave);background:var(--hueco);border-radius:18px;box-shadow:var(--hundido);padding:1.2rem 1.4rem;margin:1.6rem 0}
+.aparte p{margin:0}
+.asterismo{display:block;text-align:center;letter-spacing:.8em;color:var(--tenue);margin:2.6rem 0;font-family:var(--titulo)}
+ol.preguntas{list-style:none;padding:0;margin:1.8rem 0;counter-reset:q}
+ol.preguntas li{counter-increment:q;position:relative;padding:1.4rem 0 .2rem 3.6rem;border-top:2px solid var(--sombra)}
+ol.preguntas li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:1.55rem;font-family:var(--maquina);font-weight:700;color:var(--acento)}
+ol.preguntas p{color:var(--suave);font-size:1.15rem}
+
+.bitacora{margin:2.4rem 0}
+.bitacora__t{font-family:var(--maquina);font-weight:700;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:1rem}
+.cifras{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));list-style:none;margin:0;padding:0}
+.cifras li{background:var(--hueco);border-radius:18px;box-shadow:var(--hundido);padding:1rem 1.2rem;font-family:var(--maquina);font-size:1rem;line-height:1.4;color:var(--suave)}
+.cifras b{display:block;font-size:2rem;color:var(--tinta)}
+
+.caminos{display:grid;gap:1.6rem;margin:2rem 0}
+@media(min-width:44rem){.caminos{grid-template-columns:1fr 1fr}}
+.card{background:var(--fondo);border-radius:22px;box-shadow:var(--relieve);padding:1.6rem}
+.etiqueta{font-family:var(--maquina);font-size:.95rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}
+.card p{font-size:1.15rem;color:var(--suave)}
+.card .btn{margin-top:.4rem}
+
+ul.compromisos,ul.recursos{list-style:none;padding:0;margin:1.6rem 0;display:grid;gap:1.1rem}
+ul.compromisos li{background:var(--hueco);border-radius:16px;box-shadow:var(--hundido);padding:1.1rem 1.3rem;font-size:1.15rem}
+ul.recursos li{background:var(--fondo);border-radius:18px;box-shadow:var(--relieve-chico);padding:1.2rem 1.4rem;font-size:1.12rem;color:var(--suave)}
+ul.recursos b{display:block;color:var(--tinta);font-family:var(--titulo);font-size:1.25rem;margin-bottom:.3rem}
+
+.firma{margin-top:3rem;padding-top:2rem;border-top:2px solid var(--sombra)}
+.rubrica{font-family:var(--manuscrita);font-size:2.6rem;line-height:1;color:var(--tinta);display:block;margin:.8rem 0 .3rem}
+.pie-firma{font-family:var(--maquina);font-size:1rem;color:var(--suave);line-height:1.6}
+
+footer{max-width:72rem;margin:0 auto;padding:2.4rem 1.4rem 3rem;color:var(--suave);font-size:1.05rem}
+footer .rejilla{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+footer h4{font-family:var(--titulo);font-size:1.2rem;margin:0 0 .5rem;color:var(--tinta)}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:.3rem 0}
+.legal{margin-top:1.8rem;padding:1rem 1.3rem;border-radius:16px;background:var(--hueco);box-shadow:var(--hundido);font-size:1rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <a class="marca" href="#">Sole<small>En reconocimiento a quien cuida</small></a>
+    <nav aria-label="Principal">
+      <a href="#" aria-current="page">La carta</a>
+      <a href="#">Cómo probar Sole</a>
+      <a href="#">Para organizaciones</a>
+      <a href="#">Privacidad y límites</a>
+      <a href="#">Conversemos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="pagina">
+  <p class="epigrafe">Piloto en curso &middot; Chile &middot; 2026</p>
+  <h1>Sole fue la que cuidó.</h1>
+  <p class="bajada">Este proyecto lleva su nombre. Es una aplicación gratuita, todavía un prototipo, para quien cuida en casa a un familiar. Nació de un año dedicado a escuchar a las familias, a los profesionales y a las organizaciones que las acompañan en Chile, y hoy la estoy probando con personas reales.</p>
+  <p class="fecha">Renca, Santiago &middot; 17 de noviembre de 2026</p>
+
+  <article class="hoja">
+    <p>A mi mamá le decíamos <em>la Nonó</em>. Se llamaba Dinora García, tuvo Alzheimer y estuvo enferma muchos años.</p>
+
+    <div class="acciones">
+      <a class="btn btn--principal" href="#">Probar Sole</a>
+      <span class="tenue">Es gratuita y está en piloto.</span>
+    </div>
+
+    <p>La enfermedad no se quedó en la memoria. Con el tiempo le fue ganando terreno a todo lo demás, y en esos años mi familia hizo lo que hacen casi todas: arreglárselas como pudo, cada uno a su manera y casi siempre sin saber si lo estaba haciendo bien.</p>
+    <p>La que estuvo al lado de ella casi todos los días fue mi tía Sole. No es enfermera ni tiene formación en nada de esto. Era la que llegaba. La que se acordaba de los remedios. La que se quedaba en la noche. La que aprendió a hablarle cuando mi mamá ya no reconocía las caras.</p>
+    <p>Este proyecto se llama Sole por ella. No por mi mamá: por la que cuidó.</p>
+    <p class="destacado">Que cada persona que necesite cuidado tenga a alguien como mi tía Sole. Y que cada persona que cuida tenga las herramientas que a ella le faltaron.</p>
+    <span class="asterismo" aria-hidden="true">* * *</span>
+
+    <h2>Lo que estoy haciendo este año</h2>
+    <p>Empecé escuchando. En ese mismo contexto, con esas conversaciones de fondo, decidí construir Sole: una aplicación para llevar el cuidado de todos los días. Hoy la estoy probando con personas reales.</p>
+    <p>Sigo conversando con personas que cuidan en Chile. Con profesionales de salud. Con organizaciones y centros que acompañan a familias. Conversaciones de treinta o cuarenta minutos, confidenciales, sobre cómo es realmente el día a día: cómo se reparte el cuidado entre hermanos, qué se anota y qué se olvida, qué es lo que de verdad quita el sueño.</p>
+    <p>Vengo del Alzheimer, y por eso muchas de estas conversaciones son con familias que acompañan a alguien con demencia. Pero no solo: quien cuida a un papá después de un accidente cerebrovascular, o a un hijo con una discapacidad severa, o a una pareja que ya no se puede levantar sola, reconoce casi todo de lo mismo.</p>
+    <aside class="aparte"><p><b>Cómo son las conversaciones.</b> No hay encuesta ni guion rígido. Pregunto por lo que ya viviste: cómo fue el último mes, qué hiciste, qué te resultó y qué no.</p></aside>
+    <p>Sole ya existe, pero es un prototipo: puede fallar y le falta mucho. Es gratuita, no hay nada que comprar y no le estoy vendiendo nada a nadie. Si estas conversaciones y las pruebas muestran que no sirve, lo voy a decir — eso también sería un resultado, y uno bueno.</p>
+    <p>Lo digo así de directo porque en este tema abunda lo contrario: soluciones tecnológicas diseñadas por gente que nunca cuidó a nadie, prometiendo cosas que ningún software puede prometer.</p>
+
+    <h2>Lo que quiero entender</h2>
+    <p>Tengo tres sospechas, sacadas de mi propia experiencia y de lo que he leído. Son hipótesis, no verdades. La mitad de mi trabajo este año es que alguien me las desarme.</p>
+    <ol class="preguntas">
+      <li><h3>¿Dónde queda lo que pasa en la casa?</h3><p>El deterioro es lento y quien convive con él pierde la referencia. Los síntomas nuevos, las noches malas, los remedios que se tomaron o no, terminan viviendo en libretas, en mensajes de WhatsApp que uno se manda a sí mismo, y sobre todo en la memoria agotada de una sola persona. Después hay que resumir seis meses en quince minutos de control médico.</p></li>
+      <li><h3>¿Quién sostiene a quien sostiene?</h3><p>Casi siempre hay una persona que carga con casi todo, y un grupo de WhatsApp familiar donde lo urgente entierra lo importante. La ayuda existe pero rara vez se convierte en algo concreto: «avísame si necesitas algo» no es un turno, no es una tarea, no es una noche libre.</p></li>
+      <li><h3>¿Qué es lo que de verdad da miedo?</h3><p>Los remedios, que se salga a la calle y se desoriente, la noche. Miedos muy concretos que hoy se enfrentan con cerrojos altos, llaves escondidas, notas pegadas en la puerta y llamadas de comprobación cada dos horas.</p></li>
+    </ol>
+
+    <div class="bitacora">
+      <p class="bitacora__t">Bitácora de la investigación</p>
+      <ul class="cifras">
+        <li><b>[00]</b>conversaciones con cuidadoras y cuidadores<br>meta: 25</li>
+        <li><b>[0]</b>profesionales de salud<br>meta: 8</li>
+        <li><b>[0]</b>organizaciones y centros<br>meta: 3</li>
+      </ul>
+      <p class="tenue" style="margin-top:1rem">Actualizado a mano el 25 de septiembre de 2026. Publico estos números aunque sean bajos: si esto va a pedir confianza, tiene que mostrar en qué va.</p>
+    </div>
+
+    <h2>Dos caminos desde aquí</h2>
+    <div class="caminos">
+      <div class="card">
+        <span class="etiqueta">Si estás cuidando</span>
+        <h3>Cuéntame cómo es tu día</h3>
+        <p>No es una encuesta ni una venta. Son treinta o cuarenta minutos, por videollamada o presencial, cuando te acomode. Puedes apagar la cámara, puedes parar cuando quieras y nada de lo que digas se comparte con tu nombre.</p>
+        <a class="btn" href="#">Conversemos</a>
+      </div>
+      <div class="card">
+        <span class="etiqueta">Si representas una organización</span>
+        <h3>Lo que pido y lo que devuelvo</h3>
+        <p>Centros comunitarios, corporaciones, agrupaciones de cuidadoras, municipios, profesionales de salud: acá está explicado exactamente qué vengo a pedir, qué no voy a pedir nunca y qué entrego de vuelta.</p>
+        <a class="btn" href="#">Ver la propuesta</a>
+      </div>
+    </div>
+
+    <h2>Cuatro compromisos, desde ahora</h2>
+    <ul class="compromisos">
+      <li>Nunca voy a decir que esto detecta, diagnostica o predice nada. No es un dispositivo médico y no reemplaza a tu equipo de salud ni a un servicio de emergencia.</li>
+      <li>Nada de lo que me cuentes se publica con tu nombre, y no se graba nada sin que me lo autorices.</li>
+      <li>No te voy a agregar a ninguna lista de difusión ni a venderle tus datos a nadie.</li>
+      <li>Sole es gratuita. Si algún día tuviera costo para alguien, no lo tendría para las familias que acompañan las organizaciones que hoy me abren la puerta.</li>
+    </ul>
+    <p class="tenue">Todo esto, con sus detalles y sus límites, está escrito en <a href="#">privacidad y límites</a>.</p>
+
+    <h2>Además, esto ya existe</h2>
+    <p>Si llegaste hasta acá porque estás cuidando a alguien y necesitas algo <em>hoy</em>, hay ayuda que no depende de mí, que existe y es pública:</p>
+    <ul class="recursos">
+      <li><b>Chile Cuida · Red Local de Apoyos y Cuidados</b>Para cualquier persona que cuida, sea cual sea el diagnóstico. Es la puerta de entrada municipal del Sistema Nacional de Apoyos y Cuidados, e incluye la credencial de persona cuidadora. Se consulta en la municipalidad (Dideco) o en <a href="#">apoyosycuidados.ministeriodesarrollosocial.gob.cl</a>.</li>
+      <li><b>GES / AUGE, problema N.º 85</b>Si hay demencia de por medio: «Alzheimer y otras demencias» está cubierto por las Garantías Explícitas en Salud desde 2019, con acceso, oportunidad y protección financiera. Se activa a través de tu CESFAM o tu prestador, y conviene pedirlo por su nombre: GES 85.</li>
+      <li><b>Centros comunitarios de apoyo a personas con demencia</b>Del modelo Kintun, nacido en Peñalolén, hay una red creciente en el país, con equipos de terapia ocupacional, psicología y trabajo social. Se pregunta en el CESFAM, el COSAM o la dirección de salud de tu comuna.</li>
+    </ul>
+
+    <div class="firma">
+      <p class="tenue">Gracias por leer hasta acá.</p>
+      <p><button type="button" class="btn" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')!=='true')">Compartir esta carta</button></p>
+      <span class="rubrica">José Carrillo García</span>
+      <p class="pie-firma">Renca, Chile &middot; <a href="#">jose@solecuida.com</a><br>Hijo de la Nonó. Sobrino de Sole.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="rejilla">
+    <div><h4>Sole</h4><p>Una aplicación gratuita, en piloto, para quien cuida en casa a un familiar en Chile. Nació de escuchar antes de construir.</p></div>
+    <div><h4>Páginas</h4><ul><li><a href="#">La carta</a></li><li><a href="#">Cómo probar Sole</a></li><li><a href="#">Para organizaciones</a></li><li><a href="#">Privacidad y límites</a></li><li><a href="#">Conversemos</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="#">hola@solecuida.com</a></li></ul></div>
+  </div>
+  <p class="legal">Sole no es una empresa constituida, no ofrece servicios de salud y no vende ningún producto. Si estás frente a una urgencia médica, llama al <strong>131</strong> (SAMU).</p>
+</footer>
+</body>
+</html>

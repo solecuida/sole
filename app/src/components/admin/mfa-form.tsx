@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { groupSecret, normalizeSecret } from "@/lib/admin/totp-secret";
 
 export interface MfaEnrollment {
   factorId: string;
@@ -28,7 +29,20 @@ export function MfaForm({ verifiedFactorId, enroll, verify }: MfaFormProps) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const factorId = enrollment?.factorId ?? verifiedFactorId;
+
+  async function onCopy() {
+    if (!enrollment) {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(normalizeSecret(enrollment.secret));
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   async function onEnroll() {
     setBusy(true);
@@ -86,20 +100,36 @@ export function MfaForm({ verifiedFactorId, enroll, verify }: MfaFormProps) {
         <section className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
           <h2 className="text-xl font-bold">1. Agrega Sole a tu app</h2>
           <p>Escanea este código con la app autenticadora:</p>
-          {/* biome-ignore lint/performance/noImgElement: es una imagen generada al momento (data URL), no un archivo del sitio */}
-          <img
-            src={enrollment.qrCode}
-            alt="Código QR para agregar Sole a tu app autenticadora"
-            width={200}
-            height={200}
-            className="rounded-control border border-border bg-primary-fg p-2"
-          />
+          {/* El QR va siempre sobre blanco puro con margen amplio: sobre un fondo oscuro (tema oscuro) no se puede leer. */}
+          <div
+            className="self-start rounded-control border border-border p-6"
+            style={{ backgroundColor: "white", colorScheme: "light" }}
+          >
+            {/* biome-ignore lint/performance/noImgElement: es una imagen generada al momento (data URL), no un archivo del sitio */}
+            <img
+              src={enrollment.qrCode}
+              alt="Código QR para agregar Sole a tu app autenticadora"
+              width={240}
+              height={240}
+              style={{
+                width: 240,
+                height: 240,
+                filter: "none",
+                imageRendering: "pixelated",
+              }}
+            />
+          </div>
           <p>
-            O escribe este código en la app:{" "}
-            <code className="break-all font-mono text-base font-bold">
-              {enrollment.secret}
-            </code>
+            Si no puedes escanearlo, elige agregar con clave en la app y escribe
+            esta clave (las letras son mayúsculas; los espacios no cuentan):
           </p>
+          <code className="break-all font-mono text-xl font-bold tracking-wider">
+            {groupSecret(enrollment.secret)}
+          </code>
+          <Button type="button" onClick={onCopy}>
+            Copiar la clave
+          </Button>
+          <p aria-live="polite">{copied ? "Clave copiada." : ""}</p>
         </section>
       ) : null}
 
