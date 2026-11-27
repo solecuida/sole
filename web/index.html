@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sole — construir escuchando a quien cuida</title>
+<title>Sole: construir escuchando a quien cuida</title>
 <meta name="description" content="Sole es una aplicación gratuita, todavía un prototipo en piloto, para quien cuida en casa a un familiar en Chile. La estoy probando con personas reales.">
 <meta name="author" content="José Carrillo García">
 <link rel="canonical" href="https://www.solecuida.com/">
@@ -11,17 +11,17 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Sole">
 <meta property="og:url" content="https://www.solecuida.com/">
-<meta property="og:title" content="Sole — construir escuchando a quien cuida">
+<meta property="og:title" content="Sole: construir escuchando a quien cuida">
 <meta property="og:description" content="Una aplicación gratuita, en piloto, para quien cuida a un familiar en Chile. Nació de escuchar a quienes cuidan.">
 <meta property="og:image" content="https://www.solecuida.com/assets/portada-social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sole — en reconocimiento a quien cuida">
+<meta property="og:image:alt" content="Sole, en reconocimiento a quien cuida">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Courier+Prime:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
 <script type="application/ld+json">
 {
@@ -72,24 +72,39 @@
 
 <main id="contenido">
 
-  <div class="pagina">
-    <div class="encabezado lectura">
-      <p class="epigrafe entra">Piloto en curso &middot; Chile &middot; 2026</p>
-      <h1 class="entra">Sole fue la que cuidó.</h1>
-      <p class="bajada entra">Este proyecto lleva su nombre. Es una aplicación gratuita, todavía un prototipo, para quien cuida en casa a un familiar. Nació de un año dedicado a escuchar a las familias, a los profesionales y a las organizaciones que las acompañan en Chile, y hoy la estoy probando con personas reales.</p>
-      <p class="fecha-lugar entra">Renca, Santiago &middot; 17 de noviembre de 2026</p>
-    </div>
-  </div>
-
-  <div class="pagina">
-    <article class="carta carta--epistola lectura">
-
-      <p>A mi mamá le decíamos <em>la Nonó</em>. Se llamaba Dinora García, tuvo Alzheimer y estuvo enferma muchos años.</p>
-
+  <section class="portada" aria-labelledby="titulo">
+    <div>
+      <h1 id="titulo" class="entra">Sole fue la que cuidó.</h1>
+      <p class="bajada">Este proyecto lleva su nombre. Es una aplicación gratuita, todavía un prototipo, para quien cuida en casa a un familiar. Nació de un año dedicado a escuchar a las familias, a los profesionales y a las organizaciones que las acompañan en Chile, y hoy la estoy probando con personas reales.</p>
       <div class="acciones">
         <a class="cta-principal" href="probar.html">Probar Sole</a>
         <span class="pequeno tenue">Es gratuita y está en piloto.</span>
       </div>
+    </div>
+    <div class="casa">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dibujo de una casa con su patio">
+        <rect class="casa__cielo" width="500" height="400"/>
+        <circle class="casa__sol" cx="400" cy="90" r="42"/>
+        <path class="casa__pasto" d="M0 330c90-30 170-28 250-12s170 18 250-6v88H0z"/>
+        <path class="casa__muro" d="M90 340V205l130-95 130 95v135z"/>
+        <path class="casa__techo" d="M60 220l160-125 160 125-22 22-138-108L82 242z"/>
+        <rect class="casa__techo" x="300" y="120" width="26" height="50" rx="4"/>
+        <rect class="casa__puerta" x="190" y="250" width="58" height="90" rx="8"/>
+        <rect class="casa__ventana" x="268" y="235" width="54" height="50" rx="8"/>
+        <rect class="casa__ventana" x="116" y="235" width="54" height="50" rx="8"/>
+        <path class="casa__arbol" d="M370 340c0-48 22-80 52-80s52 32 52 80z"/>
+        <path class="casa__arbol" d="M30 340c0-30 14-50 34-50s34 20 34 50z"/>
+      </svg>
+      <p class="insignia">Piloto en curso en Chile, 2026</p>
+    </div>
+  </section>
+
+  <div class="pagina">
+    <article class="carta carta--epistola">
+
+      <p class="fecha-lugar">Renca, Santiago, 17 de noviembre de 2026</p>
+
+      <p>A mi mamá le decíamos <em>la Nonó</em>. Se llamaba Dinora García, tuvo Alzheimer y estuvo enferma muchos años.</p>
 
       <p>La enfermedad no se quedó en la memoria. Con el tiempo le fue ganando terreno a todo lo demás, y en esos años mi familia hizo lo que hacen casi todas: arreglárselas como pudo, cada uno a su manera y casi siempre sin saber si lo estaba haciendo bien.</p>
 
@@ -121,7 +136,7 @@
 
       <p>Tengo tres sospechas, sacadas de mi propia experiencia y de lo que he leído. Son hipótesis, no verdades. La mitad de mi trabajo este año es que alguien me las desarme.</p>
 
-      <ol class="preguntas">
+      <ol class="preguntas ancho">
         <li>
           <h3>¿Dónde queda lo que pasa en la casa?</h3>
           <p>El deterioro es lento y quien convive con él pierde la referencia. Los síntomas nuevos, las noches malas, los remedios que se tomaron o no, terminan viviendo en libretas, en mensajes de WhatsApp que uno se manda a sí mismo, y sobre todo en la memoria agotada de una sola persona. Después hay que resumir seis meses en quince minutos de control médico.</p>
@@ -136,7 +151,7 @@
         </li>
       </ol>
 
-      <div class="bitacora">
+      <div class="bitacora ancho">
         <p class="bitacora__titulo">Bitácora de la investigación</p>
         <ul class="bitacora__lista">
           <li><b>[00]</b><span>conversaciones con cuidadoras y cuidadores <br>meta: 25</span></li>
@@ -148,7 +163,7 @@
 
       <h2>Dos caminos desde aquí</h2>
 
-      <div class="bifurcacion">
+      <div class="bifurcacion ancho">
         <div class="bifurcacion__via">
           <span class="etiqueta">Si estás cuidando</span>
           <h3>Cuéntame cómo es tu día</h3>
@@ -180,7 +195,7 @@
 
       <ul class="recursos">
         <li>
-          <b>Chile Cuida &middot; Red Local de Apoyos y Cuidados</b>
+          <b>Chile Cuida: Red Local de Apoyos y Cuidados</b>
           <span>Para cualquier persona que cuida, sea cual sea el diagnóstico. Es la puerta de entrada municipal del Sistema Nacional de Apoyos y Cuidados, e incluye la credencial de persona cuidadora. Se consulta en la municipalidad (Dideco) o en <a href="https://apoyosycuidados.ministeriodesarrollosocial.gob.cl" rel="noopener">apoyosycuidados.ministeriodesarrollosocial.gob.cl</a>.</span>
         </li>
         <li>
@@ -193,7 +208,7 @@
         </li>
       </ul>
 
-      <div class="firma">
+      <div class="firma ancho">
         <img class="firma__retrato" src="assets/retrato.webp" alt="Retrato de José Carrillo García" width="400" height="400" onerror="this.remove()">
         <div class="firma__texto">
           <p class="pequeno tenue">Gracias por leer hasta acá.</p>
@@ -201,7 +216,8 @@
           <span class="firma__rubrica">José Carrillo García</span>
           <svg class="firma__trazo" viewBox="0 0 190 12" aria-hidden="true"><path d="M2 8.5C28 4.2 63 2.4 96 3.6c31 1.1 60 4 92 1.4"/></svg>
           <p class="firma__pie">
-            Renca, Chile &middot; <a href="mailto:jose@solecuida.com">jose@solecuida.com</a><br>
+            Renca, Chile<br>
+            <a href="mailto:jose@solecuida.com">jose@solecuida.com</a><br>
             Hijo de la Nonó. Sobrino de Sole.
           </p>
         </div>
@@ -215,11 +231,11 @@
 <footer class="pie" data-pie="v2">
   <div class="pie__rejilla">
     <div>
-      <h4>Sole</h4>
+      <p class="pie__titulo">Sole</p>
       <p>Una aplicación gratuita, en piloto, para quien cuida en casa a un familiar en Chile. Nació de escuchar antes de construir.</p>
     </div>
     <div>
-      <h4>Páginas</h4>
+      <p class="pie__titulo">Páginas</p>
       <ul>
         <li><a href="index.html">La carta</a></li>
         <li><a href="probar.html">Cómo probar Sole</a></li>
@@ -229,7 +245,7 @@
       </ul>
     </div>
     <div>
-      <h4>Contacto</h4>
+      <p class="pie__titulo">Contacto</p>
       <ul>
         <li><a href="mailto:hola@solecuida.com">hola@solecuida.com</a></li>
       </ul>
