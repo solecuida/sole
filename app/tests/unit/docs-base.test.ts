@@ -74,8 +74,8 @@ describe("docs/limites.md", () => {
 describe("docs/licencias.md", () => {
   const rows = tableRows(read("docs/licencias.md"));
 
-  it("registra Atkinson Hyperlegible con su licencia", () => {
-    const row = rows.find((line) => line.includes("Atkinson Hyperlegible"));
+  it("registra Gabarito con su licencia", () => {
+    const row = rows.find((line) => line.includes("Gabarito"));
     expect(row).toBeDefined();
     expect(row).toContain("SIL Open Font License 1.1");
   });

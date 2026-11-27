@@ -109,7 +109,7 @@ describe("paridad entre tokens.ts y globals.css", () => {
     expect(css).toContain('@import "tailwindcss";');
     expect(css).toMatch(/@theme inline/);
     expect(css).toContain("--color-primary: var(--primary);");
-    expect(css).toContain("var(--font-atkinson)");
+    expect(css).toContain("var(--font-gabarito)");
     expect(css).toMatch(/html\s*{\s*font-size: 112\.5%;/);
     expect(css).toMatch(
       /:focus-visible\s*{\s*outline: 3px solid var\(--focus\);\s*outline-offset: 2px;/,
@@ -140,7 +140,7 @@ describe("layout raíz", () => {
 
   it("declara el idioma, la tipografía y el salto al contenido", () => {
     expect(layout).toContain('lang="es-CL"');
-    expect(layout).toContain("Atkinson_Hyperlegible");
+    expect(layout).toContain("Gabarito(");
     expect(layout).toContain('display: "swap"');
     expect(layout).toContain('href="#contenido"');
     expect(layout).toContain("Saltar al contenido");

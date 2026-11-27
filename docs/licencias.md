@@ -6,7 +6,7 @@ Todo lo que Sole usa y no es propio, con su licencia y de dónde sale (brief §6
 
 | Recurso | Licencia | Fuente |
 |---|---|---|
-| Atkinson Hyperlegible (tipografía de la app) | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Atkinson+Hyperlegible — se descarga en el build con `next/font/google` y se sirve desde el dominio de la app |
+| Gabarito (tipografía de la app y la web, sistema Verde) | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Gabarito — en la app se descarga en el build con `next/font/google` y se sirve desde el dominio de la app |
 | lucide-react (íconos) | ISC | https://www.npmjs.com/package/lucide-react |
 | Logo "S" de Sole | Propio | `web/assets/`; lo creó el proyecto |
 

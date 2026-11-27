@@ -4,12 +4,18 @@
 export interface ThemeTokens {
   background: string;
   surface: string;
+  surfaceRaised: string;
   fg: string;
+  fgBody: string;
   fgMuted: string;
   fgSubtle: string;
   primary: string;
   primaryFg: string;
   primaryHover: string;
+  accent: string;
+  accentFg: string;
+  band: string;
+  bandFg: string;
   border: string;
   borderStrong: string;
   focus: string;
@@ -21,6 +27,14 @@ export interface ThemeTokens {
   warningBg: string;
   dangerBg: string;
   infoBg: string;
+  tLime: string;
+  tBlue: string;
+  tPeach: string;
+  tSand: string;
+  tLilac: string;
+  tMorning: string;
+  tAfternoon: string;
+  tNight: string;
 }
 
 export type ThemeName = "light" | "dark";
@@ -28,46 +42,74 @@ export type TokenName = keyof ThemeTokens;
 
 export const tokens: Record<ThemeName, ThemeTokens> = {
   light: {
-    background: "#faf6ef",
-    surface: "#f4ede1",
-    fg: "#241f1a",
-    fgMuted: "#5f5548",
-    fgSubtle: "#726556",
-    primary: "#9c5b34",
-    primaryFg: "#ffffff",
-    primaryHover: "#84492a",
-    border: "#e3d9c9",
-    borderStrong: "#726556",
-    focus: "#9c5b34",
-    success: "#2f6b3a",
-    warning: "#7a5200",
-    danger: "#a3312b",
-    info: "#2b5a86",
-    successBg: "#e6f1e7",
-    warningBg: "#f8ecd2",
-    dangerBg: "#f8e3e0",
-    infoBg: "#e2ecf5",
+    background: "#f4f8f1",
+    surface: "#dfedd9",
+    surfaceRaised: "#ffffff",
+    fg: "#041b0f",
+    fgBody: "#193124",
+    fgMuted: "#3e5345",
+    fgSubtle: "#516356",
+    primary: "#004b2a",
+    primaryFg: "#f7faf1",
+    primaryHover: "#00391d",
+    accent: "#b0e562",
+    accentFg: "#041b0f",
+    band: "#002a16",
+    bandFg: "#f4f8f1",
+    border: "#ccd9c5",
+    borderStrong: "#5c6e61",
+    focus: "#004b2a",
+    success: "#0b5d2a",
+    warning: "#7e4f04",
+    danger: "#a12721",
+    info: "#1a5b82",
+    successBg: "#d1f0c1",
+    warningBg: "#fae6bb",
+    dangerBg: "#ffdedb",
+    infoBg: "#d6ecf9",
+    tLime: "#d8f3ba",
+    tBlue: "#c7e7f7",
+    tPeach: "#ffdcc8",
+    tSand: "#f3e7ce",
+    tLilac: "#e8e0f9",
+    tMorning: "#e0f4c9",
+    tAfternoon: "#ffdfd0",
+    tNight: "#cfebec",
   },
   dark: {
-    background: "#16120e",
-    surface: "#1e1913",
-    fg: "#f0e8dc",
-    fgMuted: "#b6a894",
-    fgSubtle: "#9c8e7c",
-    primary: "#dc9264",
-    primaryFg: "#16120e",
-    primaryHover: "#eaad84",
-    border: "#322a20",
-    borderStrong: "#9c8e7c",
-    focus: "#dc9264",
-    success: "#86c793",
-    warning: "#e5b764",
-    danger: "#f2958a",
-    info: "#93bde8",
-    successBg: "#1b2a1d",
-    warningBg: "#2c2414",
-    dangerBg: "#2f1b18",
-    infoBg: "#18232f",
+    background: "#0f1712",
+    surface: "#17221c",
+    surfaceRaised: "#212e26",
+    fg: "#ebf1e6",
+    fgBody: "#d2dbce",
+    fgMuted: "#b6c2b3",
+    fgSubtle: "#9ba99b",
+    primary: "#7cd591",
+    primaryFg: "#0f1712",
+    primaryHover: "#9ee6a0",
+    accent: "#b4e373",
+    accentFg: "#0f1712",
+    band: "#0e2b1b",
+    bandFg: "#ebf1e6",
+    border: "#2f3c34",
+    borderStrong: "#829184",
+    focus: "#b4e373",
+    success: "#7cd591",
+    warning: "#edbb64",
+    danger: "#f49286",
+    info: "#88bfe6",
+    successBg: "#1c3422",
+    warningBg: "#3c2e14",
+    dangerBg: "#462623",
+    infoBg: "#1d3343",
+    tLime: "#31401d",
+    tBlue: "#223b4a",
+    tPeach: "#4b3122",
+    tSand: "#3f3726",
+    tLilac: "#3b3448",
+    tMorning: "#303d20",
+    tAfternoon: "#4a3127",
+    tNight: "#213d42",
   },
 };
 
@@ -123,5 +165,31 @@ export const contrastPairs: ContrastPair[] = [
   ),
   ...(["borderStrong", "focus"] as const).flatMap((fg) =>
     onPage.map((bg) => ({ fg, bg, min: 3 as const })),
+  ),
+  // Verde: cards, body text, the lime accent, the deep band and the task tints.
+  ...onPage.map((bg) => ({ fg: "fgBody" as const, bg, min: 4.5 as const })),
+  ...(["fg", "fgBody", "fgMuted", "fgSubtle", "primary"] as const).map(
+    (fg) => ({ fg, bg: "surfaceRaised" as const, min: 4.5 as const }),
+  ),
+  { fg: "accentFg", bg: "accent", min: 4.5 },
+  { fg: "bandFg", bg: "band", min: 4.5 },
+  { fg: "accent", bg: "band", min: 4.5 },
+  ...(
+    [
+      "tLime",
+      "tBlue",
+      "tPeach",
+      "tSand",
+      "tLilac",
+      "tMorning",
+      "tAfternoon",
+      "tNight",
+    ] as const
+  ).flatMap((bg) =>
+    (["fg", "fgMuted"] as const).map((fg) => ({
+      fg,
+      bg,
+      min: 4.5 as const,
+    })),
   ),
 ];

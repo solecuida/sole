@@ -81,9 +81,9 @@ Sistema **Verde**, fijado en `design.md` (raíz del repo): es la regla para la a
 |---|---|---|---|
 | `--background` | `#f4f8f1` | `#0f1712` | fondo de página |
 | `--surface` | `#dfedd9` | `#17221c` | bloques suaves, paneles |
-| `--surface-2` | `#ffffff` | `#212e26` | tarjetas sobre `surface`, filas de tarea, campos |
+| `--surface-raised` | `#ffffff` | `#212e26` | tarjetas sobre `surface`, filas de tarea, campos |
 | `--fg` | `#041b0f` | `#ebf1e6` | títulos y texto principal |
-| `--fg-2` | `#193124` | `#d2dbce` | texto corrido |
+| `--fg-body` | `#193124` | `#d2dbce` | texto corrido |
 | `--fg-muted` | `#3e5345` | `#b6c2b3` | texto secundario |
 | `--fg-subtle` | `#516356` | `#9ba99b` | pistas, metadatos |
 | `--primary` | `#004b2a` | `#7cd591` | botón principal, enlaces |
@@ -104,7 +104,7 @@ Tintes por tipo de tarea y momento del día (`--t-lime`, `--t-blue`, `--t-peach`
 - **Tipo:** Gabarito (`next/font/google`, 400, 700 y 800). Base 18 px (`html { font-size: 112.5% }`); escala 18 / 20 / 24 / 30 / 36 px; interlineado 1.5. Títulos en 800.
 - **Espaciado:** base 4 px — 4, 8, 12, 16, 24, 32, 48. **Toques:** mínimo 48 × 48 px.
 - **Radios:** completo (píldora) botones, chips e insignias; 12 px campos e íconos; 20 px filas de tarea; 24 px tarjetas; 32 px bloques grandes.
-- **Elevación:** plana; los bloques se separan por color. Solo diálogos y avisos flotantes llevan sombra `0 8px 24px rgb(0 0 0 / 0.18)`, y solo en claro.
+- **Elevación:** plana; los bloques se separan por color. Solo diálogos y avisos flotantes llevan sombra `0 8px 24px rgb(0 0 0 / 0.18)`, y solo en claro (en oscuro, un anillo de 1 px `--border-strong`).
 - **Movimiento:** 150 ms `ease-out`, solo `opacity` y `transform`; con `prefers-reduced-motion: reduce`, nada se anima.
 - **Diseño:** móvil primero, por bloques redondeados; ancho de contenido máx. 40rem; F12 (persona cuidada) con títulos ≥ 28 px y uno o dos botones por pantalla.
 - **Imágenes:** nada de fotos reales. Íconos por tipo de tarea y la casa dibujada en formas planas de la paleta.

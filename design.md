@@ -18,9 +18,9 @@ Los nombres son los de la app. Fuente de verdad: `app/src/app/globals.css` y `ap
 |---|---|---|---|
 | `--background` | `#f4f8f1` | `#0f1712` | fondo de página |
 | `--surface` | `#dfedd9` | `#17221c` | bloques suaves, paneles, pantalla |
-| `--surface-2` | `#ffffff` | `#212e26` | tarjetas sobre `surface`, filas de tarea, campos |
+| `--surface-raised` | `#ffffff` | `#212e26` | tarjetas sobre `surface`, filas de tarea, campos |
 | `--fg` | `#041b0f` | `#ebf1e6` | títulos y texto principal |
-| `--fg-2` | `#193124` | `#d2dbce` | texto corrido |
+| `--fg-body` | `#193124` | `#d2dbce` | texto corrido |
 | `--fg-muted` | `#3e5345` | `#b6c2b3` | texto secundario |
 | `--fg-subtle` | `#516356` | `#9ba99b` | pistas, metadatos |
 | `--primary` | `#004b2a` | `#7cd591` | botón principal, enlaces, «Ahora» |
@@ -60,7 +60,7 @@ Contraste medido (WCAG): texto principal 16,7:1 en claro y 15,9:1 en oscuro; tod
 ## Forma
 - Espaciado base 4 px: 4, 8, 12, 16, 24, 32, 48 (la web suma 64, 96 y 128 entre secciones).
 - Radios: 32 px bloques grandes, 24 px tarjetas y bloques de la pantalla, 20 px filas de tarea, 12 px campos e íconos, completo (999 px) para botones, chips e insignias.
-- Plana: los bloques se separan por color, no por sombra. Solo los diálogos y avisos flotantes llevan `0 8px 24px rgb(0 0 0 / 0.18)`, y solo en claro; en oscuro la profundidad es un tono más claro.
+- Plana: los bloques se separan por color, no por sombra. Solo los diálogos y avisos flotantes llevan `0 8px 24px rgb(0 0 0 / 0.18)`, y solo en claro; en oscuro llevan un anillo de 1 px `--border-strong` y la profundidad es un tono más claro.
 - En oscuro, las tarjetas siempre más claras que su fondo.
 
 ## Controles

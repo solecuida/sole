@@ -39,10 +39,10 @@ export async function GET(
         alignItems: "center",
         justifyContent: "center",
         background: tokens.light.primary,
-        color: tokens.light.background,
-        borderRadius: maskable ? 0 : pixels * 0.22,
+        color: tokens.light.primaryFg,
+        borderRadius: maskable ? 0 : pixels * 0.5,
         fontSize: pixels * (maskable ? 0.46 : 0.62),
-        fontWeight: 700,
+        fontWeight: 800,
       }}
     >
       S
