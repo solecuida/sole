@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { OccurrenceHeader } from "@/components/today/occurrence-header";
+import { statusText } from "@/components/today/status-text";
 import { Button } from "@/components/ui/button";
 import { enqueueMark } from "@/lib/offline/outbox";
 import {
@@ -12,6 +13,7 @@ import {
   REASON_LABELS,
   SNOOZE_OPTIONS,
   sendMark,
+  sendMove,
 } from "@/lib/today/mark";
 
 export interface OccurrenceItemData {
@@ -23,6 +25,8 @@ export interface OccurrenceItemData {
   notDoneReason: string | null;
   snoozedUntil: string | null;
   detail: string | null;
+  /** Se puede pasar a mañana (de una sola vez y no es remedio). */
+  movable?: boolean;
 }
 
 type Panel = "actions" | "reasons" | "snooze";
@@ -42,29 +46,6 @@ export interface OccurrenceItemProps {
   heading?: string;
   /** "next": la tarjeta verde de «Lo siguiente». */
   tone?: "default" | "next";
-}
-
-function statusText(
-  status: OccurrenceItemData["status"],
-  item: OccurrenceItemData,
-  reason: string | null,
-): string | null {
-  switch (status) {
-    case "done":
-      return "Hecho ✓";
-    case "not_done": {
-      const label = REASON_LABELS[reason as NotDoneReason];
-      return label ? `No se hizo · ${label}` : "No se hizo";
-    }
-    case "snoozed":
-      return item.snoozedUntil
-        ? `Pospuesto hasta las ${item.snoozedUntil}`
-        : "Pospuesto";
-    case "skipped":
-      return "No aplica";
-    default:
-      return null;
-  }
 }
 
 /** Un ítem de "Hoy": se resuelve con un toque y se puede corregir. */
@@ -137,6 +118,26 @@ export function OccurrenceItem({
     );
   }
 
+  // «Mañana» solo en lo que quedó pendiente y es de una sola vez (nunca remedios).
+  const canMove = Boolean(item.movable && note && overdue);
+
+  async function moveToTomorrow() {
+    setNotice(null);
+    setBusy(true);
+    const outcome = await sendMove(item.id);
+    setBusy(false);
+    if (outcome.kind === "saved") {
+      window.dispatchEvent(new Event(MARKED_EVENT));
+      router.refresh();
+      return;
+    }
+    setNotice(
+      outcome.kind === "offline"
+        ? "Para pasarlo a mañana se necesita conexión. Prueba de nuevo."
+        : outcome.message,
+    );
+  }
+
   return (
     <li
       className={
@@ -198,6 +199,16 @@ export function OccurrenceItem({
           >
             Posponer
           </Button>
+          {canMove ? (
+            <Button
+              variant={onNext ? "onNext" : "secondary"}
+              pending={busy}
+              aria-label={`Pasar a mañana: ${item.title}`}
+              onClick={moveToTomorrow}
+            >
+              Mañana
+            </Button>
+          ) : null}
         </div>
       ) : null}
 

@@ -595,6 +595,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"move_occurrence_to_tomorrow":
+{ Args: { "p_occurrence": string }; Returns: string
+                           },
 "purge_user":
 { Args: { "p_uid": string }; Returns: undefined
                            },

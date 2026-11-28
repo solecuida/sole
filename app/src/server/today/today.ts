@@ -41,6 +41,8 @@ export interface TodayItem {
   snoozedUntil: string | null;
   /** Nombre e indicación del medicamento, ya descifrados. Nunca sale del servidor hacia un aviso. */
   detail: string | null;
+  /** Se puede pasar a mañana: es de una sola vez y no es un remedio. */
+  movable: boolean;
 }
 
 export interface UpcomingItem {
@@ -142,7 +144,7 @@ export async function getToday(
     client
       .from("reminder_occurrences")
       .select(
-        "id, reminder_id, event_at, status, not_done_reason, snoozed_until, reminder:reminders!inner(title, kind, importance, med_name_enc, med_instructions_enc)",
+        "id, reminder_id, event_at, status, not_done_reason, snoozed_until, reminder:reminders!inner(title, kind, importance, rule, med_name_enc, med_instructions_enc)",
       )
       .eq("circle_id", circleId)
       .eq("kind", "main")
@@ -192,6 +194,9 @@ export async function getToday(
         row.reminder.med_name_enc,
         row.reminder.med_instructions_enc,
       ),
+      movable:
+        row.reminder.kind !== "medication" &&
+        ruleSchema.safeParse(row.reminder.rule).data?.freq === "once",
     };
     groups[item.importance].push(item);
   }
@@ -212,6 +217,7 @@ export async function getToday(
       notDoneReason: null,
       snoozedUntil: null,
       detail: null,
+      movable: false,
     });
   }
 

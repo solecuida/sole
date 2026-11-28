@@ -257,3 +257,70 @@ test("aceptar la actividad del día la deja en «Cuando puedas»", async ({
     await admin.from("tips").update({ active: true }).in("id", ids);
   }
 });
+
+test("«Mañana» pasa al día siguiente un trámite atrasado, nunca un remedio", async ({
+  page,
+  newUser,
+  login,
+  admin,
+  expectNoAxeViolations,
+}) => {
+  const user = await newUser({ circle: true });
+  const { date, time } = recentTime();
+  for (const [title, kind] of [
+    ["Renovar la credencial", "errand"],
+    ["Antibiótico", "medication"],
+  ] as const) {
+    const { error } = await user.client.from("reminders").insert({
+      circle_id: user.circleId,
+      created_by: user.userId,
+      kind,
+      importance: "normal",
+      title,
+      rule: { freq: "once", date, times: [time], startDate: date },
+    });
+    expect(error).toBeNull();
+  }
+  await login(page, user);
+
+  const errand = page
+    .getByRole("listitem")
+    .filter({ hasText: "Renovar la credencial" });
+  const medicine = page
+    .getByRole("listitem")
+    .filter({ hasText: "Antibiótico" });
+  await expect(errand).toContainText("Quedó pendiente");
+  await expect(medicine).toContainText("Quedó pendiente");
+  await expect(
+    medicine.getByRole("button", { name: /^Pasar a mañana/ }),
+  ).toHaveCount(0);
+  await expectNoAxeViolations(page);
+
+  await errand
+    .getByRole("button", { name: "Pasar a mañana: Renovar la credencial" })
+    .click();
+  await expect(page.getByText("Listo, quedó anotado.")).toBeVisible();
+  // Sale de las tarjetas de hoy y aparece en «Próximos días».
+  await expect(
+    page
+      .getByRole("region", { name: /^Por hacer hoy/ })
+      .getByText("Renovar la credencial"),
+  ).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("region", { name: "Próximos días" })
+      .getByText("Renovar la credencial"),
+  ).toBeVisible();
+
+  const { data } = await admin
+    .from("reminders")
+    .select("title, rule")
+    .eq("circle_id", user.circleId ?? "");
+  const moved = data?.find((row) => row.title === "Renovar la credencial");
+  const tomorrow = new Date(`${date}T12:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  expect(moved?.rule).toMatchObject({
+    freq: "once",
+    date: tomorrow.toISOString().slice(0, 10),
+  });
+});
