@@ -6,6 +6,10 @@ import { OPTIONS, POST } from "@/app/api/web/contact/route";
 // demás (el límite de frecuencia, que usa la base local) pasa al `fetch` real.
 
 const WEB_URL = "https://sole-web.example.test";
+
+/** Compara el origen completo: un prefijo de texto aceptaría «…example.test.otro.dominio». */
+const isWebProject = (url: string) =>
+  URL.canParse(url) && new URL(url).origin === new URL(WEB_URL).origin;
 const TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const realFetch = globalThis.fetch;
 
@@ -42,7 +46,7 @@ beforeEach(() => {
         calls.push({ url, body: String(init?.body ?? "") });
         return Response.json({ success: turnstileOk });
       }
-      if (url.startsWith(WEB_URL)) {
+      if (isWebProject(url)) {
         calls.push({ url, body: String(init?.body ?? "") });
         return new Response(null, { status: 201 });
       }
@@ -95,7 +99,7 @@ function valid(extra: Record<string, unknown> = {}) {
   };
 }
 
-const inserts = () => calls.filter((call) => call.url.startsWith(WEB_URL));
+const inserts = () => calls.filter((call) => isWebProject(call.url));
 const captchas = () => calls.filter((call) => call.url === TURNSTILE);
 
 describe("OPTIONS /api/web/contact", () => {

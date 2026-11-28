@@ -36,12 +36,20 @@ const descriptionOf = (page: string) =>
   )?.[1];
 
 /** Quita etiquetas y entidades simples para comparar textos. */
-const plain = (value: string) =>
-  value
-    .replace(/<[^>]*>/g, "")
+const plain = (value: string) => {
+  // Se repite hasta que no queden etiquetas: una etiqueta puede esconder otra.
+  let text = value;
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text
+    .replace(/[<>]/g, "")
     .replace(/&[a-z]+;|&#\d+;/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
+};
 
 // Existen solo en Vercel o son opcionales por diseño.
 const excepciones = new Set([
@@ -176,7 +184,7 @@ describe("web: pie v2", () => {
         "cookies.html",
       ]) {
         expect(
-          new RegExp(`href="/?${target.replace(".", ".")}"`).test(content),
+          new RegExp(`href="/?${target.replaceAll(".", "\\.")}"`).test(content),
           `${page} sin enlace a ${target}`,
         ).toBe(true);
       }
