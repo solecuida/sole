@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
+import { OccurrenceHeader } from "@/components/today/occurrence-header";
 import { Button } from "@/components/ui/button";
 import { enqueueMark } from "@/lib/offline/outbox";
 import {
@@ -37,7 +38,9 @@ export interface OccurrenceItemProps {
   badge?: string;
   /** Línea bajo el título, por ejemplo «Era a las 8:00». */
   note?: string;
-  /** "next": va sobre el bloque «Lo siguiente». */
+  /** Título de la tarjeta, por ejemplo «Lo siguiente, en 40 minutos». */
+  heading?: string;
+  /** "next": la tarjeta verde de «Lo siguiente». */
   tone?: "default" | "next";
 }
 
@@ -70,6 +73,7 @@ export function OccurrenceItem({
   leading,
   badge,
   note,
+  heading,
   tone = "default",
 }: OccurrenceItemProps) {
   const onNext = tone === "next";
@@ -137,49 +141,19 @@ export function OccurrenceItem({
     <li
       className={
         onNext
-          ? "flex flex-col gap-3 text-next-fg"
+          ? "flex flex-col gap-3 rounded-card bg-next-surface p-5 text-next-fg [--focus:var(--accent)]"
           : "flex flex-col gap-3 rounded-card border border-border bg-surface-raised p-4"
       }
     >
-      <div className="flex items-start gap-3">
-        {leading}
-        <div className="flex min-w-0 flex-col gap-1">
-          <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
-            <span className={onNext ? "font-bold" : "font-bold text-fg"}>
-              {item.time}
-            </span>
-            {badge ? (
-              <span className="ml-2 rounded-pill border border-border-strong bg-surface px-2 py-0.5 text-sm font-bold text-fg">
-                {badge}
-              </span>
-            ) : null}
-            {overdue && !note ? (
-              <span className="ml-2 rounded-pill border border-border-strong bg-surface px-2 py-0.5 text-sm font-bold text-fg">
-                Quedó pendiente
-              </span>
-            ) : null}
-          </p>
-          <h3
-            className={
-              onNext
-                ? "text-2xl font-extrabold text-next-fg"
-                : "text-xl font-bold"
-            }
-          >
-            {item.title}
-          </h3>
-          {note ? (
-            <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
-              {note}
-            </p>
-          ) : null}
-          {item.detail ? (
-            <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
-              {item.detail}
-            </p>
-          ) : null}
-        </div>
-      </div>
+      <OccurrenceHeader
+        item={item}
+        heading={heading}
+        leading={leading}
+        badge={badge}
+        note={note}
+        onNext={onNext}
+        overdue={overdue}
+      />
 
       {resolved ? (
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SurveyCard } from "@/components/feedback/survey-card";
 import { InstallGuide } from "@/components/onboarding/install-guide";
+import { DayClose } from "@/components/today/day-close";
 import { DayList } from "@/components/today/day-list";
 import { DayScene } from "@/components/today/day-scene";
 import { OfflineSync } from "@/components/today/offline-sync";
@@ -228,16 +229,7 @@ export default async function TodayPage({
 
       <DayList plan={plan} nowLocal={nowLocal} circleId={today.circleId} />
       {day.total > 0 ? (
-        <p className="text-lg">
-          <strong>
-            Vas {day.done} de {day.total} hoy.
-          </strong>{" "}
-          {week.total > day.total ? (
-            <span className="text-fg-muted">
-              Esta semana: {week.done} de {week.total}.
-            </span>
-          ) : null}
-        </p>
+        <DayClose day={day} week={week} today={today.localDate} />
       ) : (
         <p className="rounded-card border border-border bg-surface p-4">
           Hoy no hay nada pendiente. Si quieres,{" "}

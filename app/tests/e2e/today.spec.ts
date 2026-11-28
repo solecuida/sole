@@ -78,15 +78,27 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
 
   await expect(page.getByText("Vas 0 de 3 hoy.")).toBeVisible();
   // El día va por hora: lo sembrado «a una hora que acaba de pasar» quedó
-  // pendiente, y lo de «cuando puedas» va en su bandeja.
-  for (const heading of ["Quedó pendiente", "Cuando puedas"]) {
+  // pendiente y va en las tarjetas; lo de «cuando puedas», en su bandeja.
+  for (const heading of [/^Por hacer hoy \(2\)$/, "Cuando puedas"]) {
     await expect(
       page.getByRole("heading", { level: 2, name: heading }),
     ).toBeVisible();
   }
+  const firstCard = page
+    .getByRole("listitem")
+    .filter({ hasText: "Remedio de la mañana" });
+  await expect(firstCard).toContainText("Quedó pendiente");
+  await expect(firstCard).toContainText("Importante");
+  // Las tarjetas se recorren también con botones, no solo deslizando.
   await expect(
-    page.getByRole("listitem").filter({ hasText: "Remedio de la mañana" }),
-  ).toContainText("Importante");
+    page.getByRole("button", { name: "Tarjeta 2 de 2" }),
+  ).toBeVisible();
+  // Las tarjetas se deslizan dentro de su fila: la página no queda más ancha.
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
   await expectNoAxeViolations(page);
 
   // Marca que se pierde si la página se recarga entera.

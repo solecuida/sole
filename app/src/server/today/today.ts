@@ -57,6 +57,12 @@ export interface Progress {
   total: number;
 }
 
+/** Lo hecho sobre lo que había en un día de la semana (lunes a domingo). */
+export interface DayProgress extends Progress {
+  /** Día local `YYYY-MM-DD`. */
+  date: string;
+}
+
 export interface TodayData {
   circleId: string;
   caredName: string;
@@ -65,7 +71,7 @@ export interface TodayData {
   localDate: string;
   groups: Record<Enums["importance"], TodayItem[]>;
   upcoming: UpcomingItem[];
-  progress: { day: Progress; week: Progress };
+  progress: { day: Progress; week: Progress & { days: DayProgress[] } };
 }
 
 function dayOffset(date: string, days: number): string {
@@ -145,7 +151,7 @@ export async function getToday(
       .limit(200),
     client
       .from("reminder_occurrences")
-      .select("status")
+      .select("status, local_date")
       .eq("circle_id", circleId)
       .eq("kind", "main")
       .gte("local_date", mondayOf(today))
@@ -248,6 +254,21 @@ export async function getToday(
     localDate: today,
     groups,
     upcoming: upcoming.slice(0, 20),
-    progress: { day: count(day.data ?? []), week: count(week.data ?? []) },
+    progress: {
+      day: count(day.data ?? []),
+      week: {
+        ...count(week.data ?? []),
+        // Lunes a domingo; los días que vienen quedan en 0 de 0.
+        days: Array.from({ length: 7 }, (_, index) => {
+          const date = dayOffset(mondayOf(today), index);
+          return {
+            date,
+            ...count(
+              (week.data ?? []).filter((row) => row.local_date === date),
+            ),
+          };
+        }),
+      },
+    },
   };
 }

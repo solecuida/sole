@@ -13,6 +13,9 @@ Referencia visual: `ronda3/app2.html` de https://claude.ai/artifact/HaNB8sxN7HS8
 
 ## Decisiones
 
+- **Revisión del fundador (2026-11-27):** las filas con tres botones grandes alargaban mucho el día. Lo pendiente con hora («Lo siguiente», «Quedó pendiente», «Más tarde») pasa a **tarjetas que se deslizan hacia el lado** (`pending-carousel.tsx`), con números arriba para saltar a cada una y flechas «anterior» y «siguiente»; cada tarjeta dice cuál es. «Hecho hoy» y «Cuando puedas» siguen abajo.
+- **Pieza 2 hecha junto con esta:** el cierre del día (`day-close.tsx`) reemplaza la línea «Vas X de Y hoy»: anillo, «Lo hecho cuenta.» y la semana día por día (`progress.week.days` en `getToday`).
+
 - El día se ordena por hora. Los grupos «Importante» y «Normal» desaparecen; lo importante lleva una etiqueta «Importante» en su fila.
 - «Lo siguiente» es siempre lo próximo por hacer (pendiente y con hora igual o posterior a ahora). Lo atrasado va aparte, en «Quedó pendiente», con las opciones de siempre, sin rojo ni reproches.
 - Lo pospuesto cuenta como pendiente a la hora hasta la que se pospuso.
