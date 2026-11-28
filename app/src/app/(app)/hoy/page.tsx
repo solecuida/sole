@@ -1,20 +1,20 @@
+import { TZDate } from "@date-fns/tz";
+import { format } from "date-fns";
 import type { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SurveyCard } from "@/components/feedback/survey-card";
 import { InstallGuide } from "@/components/onboarding/install-guide";
-import { OccurrenceItem } from "@/components/today/occurrence-item";
+import { DayList } from "@/components/today/day-list";
+import { DayScene } from "@/components/today/day-scene";
 import { OfflineSync } from "@/components/today/offline-sync";
 import { TipCard } from "@/components/today/tip-card";
-import {
-  formatLongDate,
-  IMPORTANCE_LABELS,
-  KIND_LABELS,
-} from "@/lib/reminders/labels";
+import { formatLongDate, KIND_LABELS } from "@/lib/reminders/labels";
 import { fail } from "@/lib/result";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { planDay, timeOfDay } from "@/lib/today/day-plan";
 import { getSessionProfile, getSessionUserId } from "@/server/auth/session";
 import { listMyCircles } from "@/server/circles/circles";
 import { pushStatus } from "@/server/push/subscriptions";
@@ -33,8 +33,6 @@ import {
 import { getToday } from "@/server/today/today";
 
 export const metadata: Metadata = { title: "Hoy" };
-
-const IMPORTANCE_ORDER = ["important", "normal", "whenever"] as const;
 
 /** Suma la actividad del día a "Hoy". Vuelve a comprobar sesión y pertenencia. */
 async function acceptTip(
@@ -129,6 +127,16 @@ export default async function TodayPage({
     : false;
 
   const { day, week } = today.progress;
+  const now = new Date();
+  const nowLocal = format(new TZDate(now, today.timezone), "HH:mm");
+  const plan = planDay(
+    [
+      ...today.groups.important,
+      ...today.groups.normal,
+      ...today.groups.whenever,
+    ],
+    nowLocal,
+  );
   // Lo que se guarda en el teléfono para ver "Hoy" sin señal: sin el nombre ni
   // la indicación de los medicamentos.
   const strip = (items: (typeof today.groups)["normal"]) =>
@@ -173,7 +181,7 @@ export default async function TodayPage({
                 <li key={item.id}>
                   <Link
                     href={`/hoy?c=${item.id}`}
-                    className="inline-flex min-h-12 items-center rounded-control border-2 border-border-strong bg-background px-4 text-lg font-bold text-fg no-underline"
+                    className="inline-flex min-h-12 items-center rounded-pill border-2 border-border-strong bg-background px-4 text-lg font-bold text-fg no-underline"
                   >
                     Ver a {item.caredName}
                   </Link>
@@ -190,11 +198,11 @@ export default async function TodayPage({
         <p className="text-xl">
           Hoy acompañas a <strong>{today.caredName}</strong>.
         </p>
-        <p className="text-base text-fg-muted">
-          {formatLongDate(today.localDate)}
-        </p>
       </div>
-
+      <DayScene
+        timeOfDay={timeOfDay(nowLocal)}
+        longDate={formatLongDate(today.localDate)}
+      />
       <OfflineSync snapshot={snapshot} />
 
       {params.bienvenida === "1" ? (
@@ -218,6 +226,7 @@ export default async function TodayPage({
         </p>
       ) : null}
 
+      <DayList plan={plan} nowLocal={nowLocal} circleId={today.circleId} />
       {day.total > 0 ? (
         <p className="text-lg">
           <strong>
@@ -238,48 +247,6 @@ export default async function TodayPage({
           .
         </p>
       )}
-
-      {IMPORTANCE_ORDER.map((importance) => {
-        const items = today.groups[importance];
-        if (items.length === 0) {
-          return null;
-        }
-        return (
-          <section
-            key={importance}
-            aria-labelledby={`grupo-${importance}`}
-            className="flex flex-col gap-3"
-          >
-            <h2 id={`grupo-${importance}`} className="text-xl font-bold">
-              {IMPORTANCE_LABELS[importance]}
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {items.map((item) =>
-                item.source === "task" ? (
-                  <li
-                    key={item.id}
-                    className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4"
-                  >
-                    <p className="text-base text-fg-muted">Tarea</p>
-                    <p className="text-lg font-bold">{item.title}</p>
-                    <Link
-                      href={`/tareas?c=${today.circleId}`}
-                      className="inline-flex min-h-12 items-center font-bold"
-                    >
-                      Ver en Tareas
-                    </Link>
-                  </li>
-                ) : (
-                  <OccurrenceItem
-                    key={`${item.id}-${item.status}`}
-                    item={item}
-                  />
-                ),
-              )}
-            </ul>
-          </section>
-        );
-      })}
 
       {tip ? (
         <TipCard

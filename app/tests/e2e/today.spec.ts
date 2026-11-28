@@ -77,11 +77,16 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
   await login(page, user);
 
   await expect(page.getByText("Vas 0 de 3 hoy.")).toBeVisible();
-  for (const heading of ["Importante", "Normal", "Cuando puedas"]) {
+  // El día va por hora: lo sembrado «a una hora que acaba de pasar» quedó
+  // pendiente, y lo de «cuando puedas» va en su bandeja.
+  for (const heading of ["Quedó pendiente", "Cuando puedas"]) {
     await expect(
       page.getByRole("heading", { level: 2, name: heading }),
     ).toBeVisible();
   }
+  await expect(
+    page.getByRole("listitem").filter({ hasText: "Remedio de la mañana" }),
+  ).toContainText("Importante");
   await expectNoAxeViolations(page);
 
   // Marca que se pierde si la página se recarga entera.
@@ -94,8 +99,14 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
     .getByRole("listitem")
     .filter({ hasText: "Remedio de la mañana" });
   await medicine.getByRole("button", { name: /^Hecho/ }).click();
-  await expect(medicine.getByText("Hecho ✓")).toBeVisible();
+  await expect(page.getByText("Listo, quedó anotado.")).toBeVisible();
   await expect(page.getByText("Vas 1 de 3 hoy.")).toBeVisible();
+  // Lo hecho se pliega en «Hecho hoy».
+  await page.getByText(/^Hecho hoy \(\d+\)$/).click();
+  const doneFold = page.locator("details");
+  await expect(
+    doneFold.getByRole("listitem").filter({ hasText: "Remedio de la mañana" }),
+  ).toContainText("Hecho ✓");
 
   // No se hizo, con motivo
   const lunch = page.getByRole("listitem").filter({ hasText: "Almuerzo" });
@@ -105,7 +116,9 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
   }
   await expectNoAxeViolations(page);
   await lunch.getByRole("button", { name: "Lo rechazó" }).click();
-  await expect(lunch.getByText("No se hizo · Lo rechazó")).toBeVisible();
+  await expect(
+    doneFold.getByRole("listitem").filter({ hasText: "Almuerzo" }),
+  ).toContainText("No se hizo · Lo rechazó");
 
   // Posponer
   const walk = page.getByRole("listitem").filter({ hasText: "Caminata" });

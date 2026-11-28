@@ -32,7 +32,7 @@ const PRINT_CSS = `
 `;
 
 const neutral =
-  "inline-flex min-h-12 items-center justify-center rounded-control border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline hover:bg-surface";
 
 async function reportPrinted(format: "png" | "pdf"): Promise<void> {
   "use server";

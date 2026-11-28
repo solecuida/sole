@@ -20,7 +20,7 @@ type Params = Promise<{ puerta: string }>;
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const SECONDARY =
-  "inline-flex min-h-12 items-center justify-center rounded-control border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline hover:bg-surface";
 
 function isPrice(value: FormDataEntryValue | null): value is PlanPrice {
   return PLAN_PRICES.some((price) => price === value);

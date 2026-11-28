@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { enqueueMark } from "@/lib/offline/outbox";
 import {
@@ -25,6 +25,21 @@ export interface OccurrenceItemData {
 }
 
 type Panel = "actions" | "reasons" | "snooze";
+
+/** Avisa a la página que se guardó una marca (lo escucha MarkToast). */
+export const MARKED_EVENT = "sole:marked";
+
+export interface OccurrenceItemProps {
+  item: OccurrenceItemData;
+  /** El ícono del tipo de tarea, a la izquierda del título. */
+  leading?: ReactNode;
+  /** Etiqueta junto a la hora, por ejemplo «Importante». */
+  badge?: string;
+  /** Línea bajo el título, por ejemplo «Era a las 8:00». */
+  note?: string;
+  /** "next": va sobre el bloque «Lo siguiente». */
+  tone?: "default" | "next";
+}
 
 function statusText(
   status: OccurrenceItemData["status"],
@@ -50,7 +65,14 @@ function statusText(
 }
 
 /** Un ítem de "Hoy": se resuelve con un toque y se puede corregir. */
-export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
+export function OccurrenceItem({
+  item,
+  leading,
+  badge,
+  note,
+  tone = "default",
+}: OccurrenceItemProps) {
+  const onNext = tone === "next";
   const router = useRouter();
   const [status, setStatus] = useState(item.status);
   const [reason, setReason] = useState(item.notDoneReason);
@@ -87,6 +109,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
     const outcome = await sendMark(request);
     setBusy(false);
     if (outcome.kind === "saved") {
+      window.dispatchEvent(new Event(MARKED_EVENT));
       router.refresh();
       return;
     }
@@ -95,6 +118,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
         // Sin señal: queda guardada en el teléfono con su misma clave.
         await enqueueMark(request);
         setQueued(true);
+        window.dispatchEvent(new Event(MARKED_EVENT));
         return;
       } catch {
         // Sin IndexedDB (modo privado) no se puede guardar: se avisa abajo.
@@ -110,32 +134,63 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
   }
 
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-      <div className="flex flex-col gap-1">
-        <p className="text-base text-fg-muted">
-          <span className="font-bold text-fg">{item.time}</span>
-          {overdue ? (
-            <span className="ml-2 rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-sm font-bold text-warning">
-              Atrasado
+    <li
+      className={
+        onNext
+          ? "flex flex-col gap-3 text-next-fg"
+          : "flex flex-col gap-3 rounded-card border border-border bg-surface-raised p-4"
+      }
+    >
+      <div className="flex items-start gap-3">
+        {leading}
+        <div className="flex min-w-0 flex-col gap-1">
+          <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
+            <span className={onNext ? "font-bold" : "font-bold text-fg"}>
+              {item.time}
             </span>
+            {badge ? (
+              <span className="ml-2 rounded-pill border border-border-strong bg-surface px-2 py-0.5 text-sm font-bold text-fg">
+                {badge}
+              </span>
+            ) : null}
+            {overdue && !note ? (
+              <span className="ml-2 rounded-pill border border-border-strong bg-surface px-2 py-0.5 text-sm font-bold text-fg">
+                Quedó pendiente
+              </span>
+            ) : null}
+          </p>
+          <h3
+            className={
+              onNext
+                ? "text-2xl font-extrabold text-next-fg"
+                : "text-xl font-bold"
+            }
+          >
+            {item.title}
+          </h3>
+          {note ? (
+            <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
+              {note}
+            </p>
           ) : null}
-        </p>
-        <h3 className="text-xl font-bold">{item.title}</h3>
-        {item.detail ? (
-          <p className="text-base text-fg-muted">{item.detail}</p>
-        ) : null}
+          {item.detail ? (
+            <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
+              {item.detail}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       {resolved ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p
-            className={`text-lg font-bold ${status === "done" ? "text-success" : "text-fg-muted"}`}
+            className={`text-lg font-bold ${onNext ? "text-next-fg" : status === "done" ? "text-success" : "text-fg-muted"}`}
           >
             {statusText(status, item, reason)}
           </p>
           {status !== "skipped" ? (
             <Button
-              variant="ghost"
+              variant={onNext ? "onNext" : "ghost"}
               aria-label={`Cambiar ${item.title}`}
               onClick={() => setEditing(true)}
             >
@@ -148,6 +203,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
       {!resolved && panel === "actions" ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Button
+            variant={onNext ? "accent" : "primary"}
             pending={busy}
             aria-label={`Hecho: ${item.title}`}
             onClick={() => mark("done")}
@@ -155,14 +211,14 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
             Hecho
           </Button>
           <Button
-            variant="secondary"
+            variant={onNext ? "onNext" : "secondary"}
             aria-label={`No se hizo: ${item.title}`}
             onClick={() => setPanel("reasons")}
           >
             No se hizo
           </Button>
           <Button
-            variant="secondary"
+            variant={onNext ? "onNext" : "secondary"}
             aria-label={`Posponer: ${item.title}`}
             onClick={() => setPanel("snooze")}
           >
@@ -177,7 +233,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
           {Object.entries(REASON_LABELS).map(([value, label]) => (
             <Button
               key={value}
-              variant="secondary"
+              variant={onNext ? "onNext" : "secondary"}
               onClick={() =>
                 mark("not_done", { reason: value as NotDoneReason })
               }
@@ -185,7 +241,10 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
               {label}
             </Button>
           ))}
-          <Button variant="ghost" onClick={() => setPanel("actions")}>
+          <Button
+            variant={onNext ? "onNext" : "ghost"}
+            onClick={() => setPanel("actions")}
+          >
             Volver
           </Button>
         </fieldset>
@@ -199,13 +258,16 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
           {SNOOZE_OPTIONS.map(({ minutes, label }) => (
             <Button
               key={minutes}
-              variant="secondary"
+              variant={onNext ? "onNext" : "secondary"}
               onClick={() => mark("snoozed", { snoozeMinutes: minutes })}
             >
               {label}
             </Button>
           ))}
-          <Button variant="ghost" onClick={() => setPanel("actions")}>
+          <Button
+            variant={onNext ? "onNext" : "ghost"}
+            onClick={() => setPanel("actions")}
+          >
             Volver
           </Button>
         </fieldset>
@@ -213,12 +275,18 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
 
       <div aria-live="polite">
         {queued ? (
-          <p className="text-base text-fg-muted">
+          <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
             Guardado sin conexión · se enviará cuando vuelva la señal
           </p>
         ) : null}
         {notice ? (
-          <p className="text-base font-bold text-danger">{notice}</p>
+          <p
+            className={
+              onNext ? "text-base font-bold" : "text-base font-bold text-danger"
+            }
+          >
+            {notice}
+          </p>
         ) : null}
       </div>
     </li>

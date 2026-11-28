@@ -235,7 +235,7 @@ export default async function AdminMetricsPage({
           <SubmitButton>Filtrar</SubmitButton>
           <Link
             href="/admin"
-            className="inline-flex min-h-12 items-center rounded-control border-2 border-border-strong bg-background px-5 text-lg font-bold text-fg no-underline hover:bg-surface"
+            className="inline-flex min-h-12 items-center rounded-pill border-2 border-border-strong bg-background px-5 text-lg font-bold text-fg no-underline hover:bg-surface"
           >
             Quitar filtros
           </Link>

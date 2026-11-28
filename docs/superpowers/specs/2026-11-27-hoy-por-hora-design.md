@@ -21,12 +21,13 @@ Referencia visual: `ronda3/app2.html` de https://claude.ai/artifact/HaNB8sxN7HS8
 ## Qué se ve, de arriba abajo
 
 1. **Cabecera con la casa.** «Hoy», la fecha larga y la casa dibujada en formas planas: de mañana (5:00 a 11:59), de tarde (12:00 a 19:59) o de noche (20:00 a 4:59), según la hora local del círculo. En modo oscuro, la casa de día usa los tonos oscuros del sistema. El saludo («Hola, …» y «Hoy acompañas a …») y el selector de persona, cuando hay más de una, se mantienen.
-2. **«Lo siguiente».** Bloque verde (`--primary`) con la etiqueta «Lo siguiente», la hora relativa («en 40 minutos» si falta menos de una hora; «a las 16:30» si no), el ícono del tipo, el título, el detalle del remedio si lo hay, y los botones de `OccurrenceItem`. No aparece si no queda nada pendiente por venir.
-3. **«Quedó pendiente».** Bandeja con fondo `--t-afternoon` y los atrasados en orden de hora, cada uno con «Era a las 8:00» y sus botones. No aparece si no hay atrasados.
-4. **La línea del día.** El resto de lo pendiente (sin «Lo siguiente»), en orden de hora, agrupado por hora con la hora a la izquierda. La línea «Ahora, 12:40» se pone entre lo que ya pasó y lo que viene; solo aparece si hay ítems a ambos lados o si ya hay algo hecho. Cada fila: ícono del tipo en su tinte, título, hora, etiqueta «Importante» si corresponde, y los botones de `OccurrenceItem`.
-5. **«Hecho hoy (n)».** `<details>` plegado con lo hecho y lo que no se hizo (con su motivo), en orden de hora.
-6. **«Cuando puedas».** Bandeja con fondo `--t-morning` con los recordatorios de importancia «whenever» sin marcar y las tareas pasadas a hoy (con su enlace a Tareas), como hoy.
-7. **Sin cambios, debajo:** «Vas X de Y hoy» y la semana, próximos días, consejo del día, microencuesta, avisos desactivados y bienvenida. Mantienen su lugar relativo.
+2. **«Ahora, 12:40».** Una línea verde con la hora local, que separa la cabecera del día. Lo atrasado queda antes en el tiempo y todo lo que sigue, después.
+3. **«Lo siguiente».** Bloque verde (`--primary`) con la etiqueta «Lo siguiente», la hora relativa («en 40 minutos» si falta menos de una hora; «a las 16:30» si no), el ícono del tipo, el título, el detalle del remedio si lo hay, y los botones de `OccurrenceItem`. No aparece si no queda nada pendiente por venir.
+4. **«Quedó pendiente».** Bandeja con fondo `--t-afternoon` y los atrasados en orden de hora, cada uno con «Era a las 8:00» y sus botones. No aparece si no hay atrasados.
+5. **«Más tarde».** El resto de lo pendiente que viene (sin «Lo siguiente»), en orden de hora, con la hora a la izquierda. Cada fila: ícono del tipo en su tinte, título, hora, etiqueta «Importante» si corresponde, y los botones de `OccurrenceItem`.
+6. **«Hecho hoy (n)».** `<details>` plegado con lo hecho y lo que no se hizo (con su motivo), en orden de hora.
+7. **«Cuando puedas».** Bandeja con fondo `--t-morning` con los recordatorios de importancia «whenever» sin marcar y las tareas pasadas a hoy (con su enlace a Tareas), como hoy.
+8. **Sin cambios, debajo:** «Vas X de Y hoy» y la semana, próximos días, consejo del día, microencuesta, avisos desactivados y bienvenida. Mantienen su lugar relativo.
 
 Si el día no tiene nada, se ve el mensaje actual («Hoy no hay nada pendiente…»).
 
@@ -46,10 +47,10 @@ El ícono es decorativo (`aria-hidden`): el tipo se anuncia en texto oculto para
 
 ## Cómo se construye
 
-- **`src/lib/today/day-plan.ts`**: función pura `planDay(items, now)` que recibe los `TodayItem` de todos los grupos y la hora actual, y devuelve `{ next, overdue, timeline, nowIndex, done, whenever }`. `timeline` excluye `next`; `nowIndex` es la posición de la línea «Ahora» dentro de `timeline` (o `null`). También `timeOfDay(localTime)` → `"morning" | "afternoon" | "night"` y `relativeTime(eventAt, now)`. No importa nada de `server`.
+- **`src/lib/today/day-plan.ts`**: función pura `planDay(items, now)` que recibe los `TodayItem` de todos los grupos y la hora actual, y la hora local `HH:MM`, y devuelve `{ next, overdue, later, done, whenever }`. `later` excluye `next`. También `timeOfDay(localTime)` → `"morning" | "afternoon" | "night"` y `relativeTime(time, nowLocal)`. No importa nada de `server`.
 - **`src/server/today/today.ts`**: sin cambios de forma; sigue entregando `groups`.
 - **`src/app/(app)/hoy/page.tsx`**: arma el plan con `planDay` y dibuja los componentes. Debe quedar bajo 300 líneas; si no, las secciones de abajo pasan a un componente.
-- **Componentes nuevos** (`src/components/today/`, uno por archivo, Server Components salvo donde haya estado): `day-scene.tsx` (cabecera con la casa), `next-up.tsx`, `kind-icon.tsx`, `timeline-row.tsx`, `now-line.tsx`, `done-fold.tsx`. Los botones siguen en `occurrence-item.tsx` (cliente); se le agrega una variante visual para ir sobre el bloque verde sin cambiar su lógica.
+- **Componentes nuevos** (`src/components/today/`, uno por archivo, Server Components salvo donde haya estado): `day-scene.tsx` (cabecera con la casa), `next-up.tsx`, `kind-icon.tsx`, `timeline-row.tsx`, `now-line.tsx`, `done-fold.tsx` y `mark-toast.tsx` (cliente: el aviso «Listo, quedó anotado.» con `role="status"`, porque al marcar, lo hecho se va al pliegue y no debe sentirse como que desapareció). Los botones siguen en `occurrence-item.tsx` (cliente); se le agrega una variante visual para ir sobre el bloque verde sin cambiar su lógica.
 - **Tokens**: se agregan `--scene-*` para la casa (cielo de mañana, de tarde y de noche, sol, luna, techo, muro, ventana, pasto, árbol, puerta), en claro y oscuro, en `globals.css` y `tokens.ts`. Los tintes por tipo ya existen.
 - **Píldoras en toda la app**: token `--radius-pill: 999px` en `@theme` (`rounded-pill`). Los botones y los enlaces con forma de botón pasan de `rounded-control` a `rounded-pill`; los campos de texto, las casillas y las tarjetas no cambian.
 - **Sin conexión**: `OfflineSync` y la copia que guarda mantienen su forma actual.

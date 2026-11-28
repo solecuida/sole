@@ -16,6 +16,8 @@ export interface ThemeTokens {
   accentFg: string;
   band: string;
   bandFg: string;
+  nextSurface: string;
+  nextFg: string;
   border: string;
   borderStrong: string;
   focus: string;
@@ -35,6 +37,17 @@ export interface ThemeTokens {
   tMorning: string;
   tAfternoon: string;
   tNight: string;
+  sceneSkyMorning: string;
+  sceneSkyAfternoon: string;
+  sceneSkyNight: string;
+  sceneSun: string;
+  sceneMoon: string;
+  sceneRoof: string;
+  sceneWall: string;
+  sceneWindow: string;
+  sceneGrass: string;
+  sceneTree: string;
+  sceneDoor: string;
 }
 
 export type ThemeName = "light" | "dark";
@@ -56,6 +69,8 @@ export const tokens: Record<ThemeName, ThemeTokens> = {
     accentFg: "#041b0f",
     band: "#002a16",
     bandFg: "#f4f8f1",
+    nextSurface: "#004b2a",
+    nextFg: "#f7faf1",
     border: "#ccd9c5",
     borderStrong: "#5c6e61",
     focus: "#004b2a",
@@ -75,6 +90,17 @@ export const tokens: Record<ThemeName, ThemeTokens> = {
     tMorning: "#e0f4c9",
     tAfternoon: "#ffdfd0",
     tNight: "#cfebec",
+    sceneSkyMorning: "#c7e7f7",
+    sceneSkyAfternoon: "#ffdfd0",
+    sceneSkyNight: "#1f2d4c",
+    sceneSun: "#f7cc4b",
+    sceneMoon: "#ede5c7",
+    sceneRoof: "#b36139",
+    sceneWall: "#ffffff",
+    sceneWindow: "#f6d476",
+    sceneGrass: "#a4d76a",
+    sceneTree: "#15632f",
+    sceneDoor: "#004b2a",
   },
   dark: {
     background: "#0f1712",
@@ -91,6 +117,8 @@ export const tokens: Record<ThemeName, ThemeTokens> = {
     accentFg: "#0f1712",
     band: "#0e2b1b",
     bandFg: "#ebf1e6",
+    nextSurface: "#0e2b1b",
+    nextFg: "#ebf1e6",
     border: "#2f3c34",
     borderStrong: "#829184",
     focus: "#b4e373",
@@ -110,6 +138,17 @@ export const tokens: Record<ThemeName, ThemeTokens> = {
     tMorning: "#303d20",
     tAfternoon: "#4a3127",
     tNight: "#213d42",
+    sceneSkyMorning: "#223b4a",
+    sceneSkyAfternoon: "#4a3127",
+    sceneSkyNight: "#1f2d4c",
+    sceneSun: "#edbb64",
+    sceneMoon: "#ede5c7",
+    sceneRoof: "#77432b",
+    sceneWall: "#3f4b44",
+    sceneWindow: "#f1c45e",
+    sceneGrass: "#1f4127",
+    sceneTree: "#397949",
+    sceneDoor: "#0c2518",
   },
 };
 
@@ -174,6 +213,10 @@ export const contrastPairs: ContrastPair[] = [
   { fg: "accentFg", bg: "accent", min: 4.5 },
   { fg: "bandFg", bg: "band", min: 4.5 },
   { fg: "accent", bg: "band", min: 4.5 },
+  // "Lo siguiente": texto, botón lima y anillo de foco lima sobre su bloque.
+  { fg: "nextFg", bg: "nextSurface", min: 4.5 },
+  { fg: "accentFg", bg: "accent", min: 4.5 },
+  { fg: "accent", bg: "nextSurface", min: 4.5 },
   ...(
     [
       "tLime",

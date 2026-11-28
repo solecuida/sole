@@ -57,10 +57,10 @@ Prioridad P1. Al entrar, la persona ve su día y lo resuelve con un toque por í
 
 ### Flujo
 
-1. **Saludo** con su nombre y la fecha, y el nombre de la persona cuidada.
-2. **Lo pendiente de hoy**, ordenado por hora y agrupado en tres bloques: **Importante**, **Normal** y **Cuando puedas**.
+1. **Saludo** con su nombre y el nombre de la persona cuidada; debajo, «Hoy», la fecha y la casa dibujada según la hora (mañana, tarde o noche).
+2. **El día por hora** (rediseño Verde, 2026-11-27): la línea «Ahora, 12:40»; **Lo siguiente** (lo próximo por hacer, en un bloque verde); **Quedó pendiente** (lo atrasado, aparte y sin reproches); **Más tarde**; **Hecho hoy**, plegado; y **Cuando puedas** (lo que no tiene hora y las tareas pasadas a hoy). Cada ítem lleva el ícono y el color de su tipo, y lo importante, la etiqueta «Importante». Al marcar, un aviso dice «Listo, quedó anotado.».
 3. Cada ítem tiene tres acciones: **Hecho**, **No se hizo** y **Posponer**. "No se hizo" ofrece un motivo opcional ("lo rechazó", "no había", "otro"). "Posponer" lo mueve unos minutos y vuelve a avisar.
-4. **Lo atrasado** aparece arriba, marcado con texto ("Atrasado"), no solo con color. **Lo hecho** queda abajo, plegado.
+4. **Lo atrasado** va en «Quedó pendiente» con «Era a las 8:00»: se distingue con texto, no solo con color. **Lo hecho** queda plegado en «Hecho hoy».
 5. **Lo próximo:** fechas importantes, controles y trámites de los siguientes días.
 6. **Consejo o actividad del día:** un mensaje breve y cálido. Si es una actividad ("¿Una caminata de 10 minutos hoy?"), se puede **aceptar** y queda en el día como un ítem más. Sin consejos médicos.
 7. **Avance amable** del día y de la semana: "Vas 3 de 5 hoy". Nunca "Fallaste" ni frases que culpen.
@@ -86,7 +86,7 @@ Estado vacío: "Hoy no hay nada pendiente. Si quieres, agrega un recordatorio."
 
 ### Criterios de aceptación
 
-- Los ítems de hoy aparecen por hora dentro de Importante, Normal y Cuando puedas.
+- Los ítems de hoy aparecen por hora: «Lo siguiente», «Quedó pendiente», «Más tarde», «Hecho hoy» y «Cuando puedas»; lo importante lleva su etiqueta.
 - Marcar Hecho, No se hizo o Posponer toma un toque (más el motivo opcional).
 - Repetir una marca por mala señal no la duplica.
 - Lo atrasado se distingue con texto, no solo con color.

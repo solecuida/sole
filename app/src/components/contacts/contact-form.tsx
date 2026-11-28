@@ -116,7 +116,7 @@ export function ContactForm({
         {cancelHref ? (
           <Link
             href={cancelHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-control border-2 border-transparent px-5 py-2 text-lg font-bold text-primary underline hover:bg-surface"
+            className="inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-transparent px-5 py-2 text-lg font-bold text-primary underline hover:bg-surface"
           >
             Volver sin guardar
           </Link>

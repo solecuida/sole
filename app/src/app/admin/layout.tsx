@@ -56,7 +56,7 @@ export default async function AdminLayout({
                 <li key={section.href}>
                   <Link
                     href={section.href}
-                    className="inline-flex min-h-12 items-center rounded-control border-2 border-border-strong bg-background px-4 text-lg font-bold text-fg no-underline hover:bg-surface"
+                    className="inline-flex min-h-12 items-center rounded-pill border-2 border-border-strong bg-background px-4 text-lg font-bold text-fg no-underline hover:bg-surface"
                   >
                     {section.label}
                   </Link>

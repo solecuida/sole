@@ -97,7 +97,7 @@ export function LinkCreator({
             <button
               type="button"
               onClick={copy}
-              className="inline-flex min-h-12 items-center justify-center rounded-control border-2 border-primary bg-primary px-5 py-2 text-lg font-bold text-primary-fg hover:border-primary-hover hover:bg-primary-hover"
+              className="inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-primary bg-primary px-5 py-2 text-lg font-bold text-primary-fg hover:border-primary-hover hover:bg-primary-hover"
             >
               Copiar enlace
             </button>
