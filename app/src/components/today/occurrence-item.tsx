@@ -27,6 +27,13 @@ export interface OccurrenceItemData {
   detail: string | null;
   /** Se puede pasar a mañana (de una sola vez y no es remedio). */
   movable?: boolean;
+  /** Dónde, quién va, qué llevar y nota. No viene en la copia sin conexión. */
+  facts?: {
+    place: string | null;
+    companion: string | null;
+    bring: string | null;
+    note: string | null;
+  };
 }
 
 type Panel = "actions" | "reasons" | "snooze";

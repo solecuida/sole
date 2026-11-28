@@ -31,6 +31,10 @@ const TARGETS = [
     columns: [
       { name: "med_name_enc", context: "reminders.med_name" },
       { name: "med_instructions_enc", context: "reminders.med_instructions" },
+      { name: "place_enc", context: "reminders.place" },
+      { name: "companion_enc", context: "reminders.companion" },
+      { name: "bring_enc", context: "reminders.bring" },
+      { name: "note_enc", context: "reminders.note" },
     ],
   },
   {

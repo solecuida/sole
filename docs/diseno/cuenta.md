@@ -18,7 +18,7 @@ Prioridad P1. La persona manda sobre sus datos: los ve, se los lleva y los borra
 
 1. Un botón "Descargar todo" entrega un archivo JSON con todo lo suyo.
 2. También hay archivos CSV por tema, que se abren en Excel: recordatorios, cumplimiento, bitácora, tareas, contactos y bienestar.
-3. Los campos que se guardan cifrados (notas, nombre e indicación de medicamentos) salen legibles para su dueña.
+3. Los campos que se guardan cifrados (notas, nombre e indicación de medicamentos, detalle de recordatorios) salen legibles para su dueña.
 
 **Contraseña opcional y salir**
 

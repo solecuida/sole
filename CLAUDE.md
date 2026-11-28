@@ -131,7 +131,7 @@ Léelas antes de tocar esa área (se cargan solas al editar esos archivos):
 
 1. **RLS en toda tabla de `public` y prueba de aislamiento por rol** para cada tabla nueva. La interfaz nunca es la barrera de seguridad.
 2. **La clave secreta de Supabase, `FIELD_ENCRYPTION_KEY`, `CRON_SECRET`, `VAPID_PRIVATE_KEY` e `IP_HASH_SECRET` solo en el servidor**; jamás en una variable `NEXT_PUBLIC_*`, un log, un evento o Sentry.
-3. **Notas de bitácora, nombre e indicación de medicamentos y notas de contactos van cifrados** con `src/lib/crypto/field.ts`. Nunca en un aviso push.
+3. **Notas de bitácora, nombre e indicación de medicamentos, detalle de recordatorios (dónde, quién va, qué llevar, nota) y notas de contactos van cifrados** con `src/lib/crypto/field.ts`. Nunca en un aviso push.
 4. **Sin datos clínicos** (diagnósticos, dosis, escalas, alergias) y **sin consejo médico** en ningún texto.
 5. **La tía Sole está viva**: nada puede sugerir lo contrario ("en memoria" está prohibido).
 6. Nunca se versionan secretos, `.env*` con valores ni build generado; nunca se edita a mano una migración ya aplicada ni `database.types.ts`.

@@ -118,7 +118,7 @@ Estado vacío: "Todavía no hay recordatorios. Crea el primero."
 
 ### Datos
 
-- `reminders`: tipo, importancia, título, regla de repetición, días de anticipación, visibilidad para la persona cuidada, activo o no, origen (manual, plantilla, consejo). El nombre y la indicación del medicamento se guardan cifrados.
+- `reminders`: tipo, importancia, título, detalle cifrado (dónde, quién va, qué llevar, nota; no en remedios, nunca en avisos), regla de repetición, días de anticipación, visibilidad para la persona cuidada, activo o no, origen (manual, plantilla, consejo). El nombre y la indicación del medicamento se guardan cifrados.
 - `reminder_occurrences`: las ocurrencias de las próximas 48 horas, con cuándo avisar y cuándo ocurre.
 - `push_subscriptions`: los teléfonos y navegadores donde la persona activó avisos.
 - `profiles.followup_minutes`: los minutos de espera del "¿Lo hiciste?".

@@ -5,7 +5,7 @@ Evaluación hecha por el fundador, responsable de los datos (`hola@solecuida.com
 ## Qué se trata y por qué importa
 
 - **Quiénes.** Personas que cuidan a un familiar en Chile y, en menor medida, la persona cuidada y sus familiares dentro del círculo.
-- **Qué datos.** Rutina de cuidado, notas de la bitácora, nombre e indicación de medicamentos, ánimo y sueño. Son datos de salud y de una persona que depende de otra: sensibles. Sole no pide diagnósticos, dosis, escalas ni alergias, y no da consejo médico.
+- **Qué datos.** Rutina de cuidado, notas de la bitácora, nombre e indicación de medicamentos, detalle de recordatorios (dónde, quién va, qué llevar, nota; puede revelar datos de salud, por eso va cifrado), ánimo y sueño. Son datos de salud y de una persona que depende de otra: sensibles. Sole no pide diagnósticos, dosis, escalas ni alergias, y no da consejo médico.
 - **Por qué hay riesgo.** Quien cuida suele estar cansada y vulnerable; la persona cuidada no siempre puede opinar sobre sus propios datos; una filtración o un mal uso afectaría a ambas.
 - **Qué la hace más segura.** Pocos datos, cifrado de los campos más sensibles, nada que el navegador pueda pedir directo a la base, consentimiento por capas, y una investigación opcional con seudónimo.
 
