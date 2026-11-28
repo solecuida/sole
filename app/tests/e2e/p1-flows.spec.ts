@@ -109,6 +109,8 @@ test("un día completo: crear un recordatorio, marcarlo, escribir la bitácora, 
   // 6. Y «Hoy» sigue mostrando el ítem como hecho.
   await page.goto("/hoy");
   await expect(h1(page, /^Hola/)).toBeVisible();
+  // Lo hecho está en «Hecho hoy», plegado: se abre para verlo.
+  await page.getByText(/^Hecho hoy \(\d+\)$/).click();
   await expect(
     page
       .getByRole("listitem")

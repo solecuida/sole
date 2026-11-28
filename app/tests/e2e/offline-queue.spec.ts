@@ -96,6 +96,8 @@ test("sin conexión, la marca se guarda en el teléfono y se envía al volver la
   await expect(page.getByText(/espera señal para enviarse/)).toHaveCount(0, {
     timeout: 30_000,
   });
+  // Al sincronizar, lo hecho pasa a «Hecho hoy», plegado: se abre para verlo.
+  await page.getByText(/^Hecho hoy \(\d+\)$/).click();
   await expect(item.getByText("Hecho ✓")).toBeVisible();
 
   // Reenviar la misma marca (misma clave) no la duplica.
