@@ -11,7 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/hoy",
     scope: "/",
     display: "standalone",
-    orientation: "portrait",
+    // No orientation lock: WCAG 2.1 SC 1.3.4 asks content not to be restricted
+    // to one orientation, and Play's large-screen quality rules expect rotation.
     lang: "es-CL",
     background_color: tokens.light.background,
     theme_color: tokens.light.background,
