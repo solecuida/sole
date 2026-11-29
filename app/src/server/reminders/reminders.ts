@@ -25,6 +25,19 @@ export type ReminderErrorCode =
 const MED_NAME = "reminders.med_name";
 const MED_INSTRUCTIONS = "reminders.med_instructions";
 
+/** El detalle de un recordatorio (dónde, quién va, qué llevar, nota): siempre cifrado. */
+export const DETAIL_FIELDS = [
+  { key: "place", column: "place_enc", context: "reminders.place", max: 160 },
+  {
+    key: "companion",
+    column: "companion_enc",
+    context: "reminders.companion",
+    max: 120,
+  },
+  { key: "bring", column: "bring_enc", context: "reminders.bring", max: 200 },
+  { key: "note", column: "note_enc", context: "reminders.note", max: 500 },
+] as const;
+
 const optionalText = (max: number) =>
   z
     .string()
@@ -40,6 +53,11 @@ export const reminderInputSchema = z.object({
   /** Texto libre: sin catálogo de fármacos. Solo se guarda si es un medicamento. */
   medName: optionalText(120),
   medInstructions: optionalText(300),
+  /** Detalle: no se guarda en los medicamentos, que tienen sus propios campos. */
+  place: optionalText(160),
+  companion: optionalText(120),
+  bring: optionalText(200),
+  note: optionalText(500),
   rule: ruleSchema,
   advanceDays: advanceDaysSchema.optional(),
   visibleToCared: z.boolean().default(false),
@@ -55,6 +73,10 @@ export interface ReminderView {
   title: string;
   medName: string | null;
   medInstructions: string | null;
+  place: string | null;
+  companion: string | null;
+  bring: string | null;
+  note: string | null;
   rule: ReminderRule;
   advanceDays: number[];
   visibleToCared: boolean;
@@ -93,6 +115,15 @@ function toColumns(data: z.output<typeof reminderInputSchema>) {
       isMedication && data.medInstructions
         ? encryptField(data.medInstructions, MED_INSTRUCTIONS)
         : null,
+    ...Object.fromEntries(
+      DETAIL_FIELDS.map(({ key, column, context }) => {
+        const value = data[key];
+        return [
+          column,
+          !isMedication && value ? encryptField(value, context) : null,
+        ];
+      }),
+    ),
     rule: data.rule,
     advance_days:
       data.advanceDays ??
@@ -122,6 +153,10 @@ function toView(row: Row): ReminderView {
     title: row.title,
     medName: decryptOrNull(row.med_name_enc, MED_NAME),
     medInstructions: decryptOrNull(row.med_instructions_enc, MED_INSTRUCTIONS),
+    place: decryptOrNull(row.place_enc, "reminders.place"),
+    companion: decryptOrNull(row.companion_enc, "reminders.companion"),
+    bring: decryptOrNull(row.bring_enc, "reminders.bring"),
+    note: decryptOrNull(row.note_enc, "reminders.note"),
     rule: row.rule as ReminderRule,
     advanceDays: row.advance_days,
     visibleToCared: row.visible_to_cared,

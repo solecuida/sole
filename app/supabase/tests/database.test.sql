@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(6);
+select plan(7);
 
 select is(
   (select count(*)::int from pg_catalog.pg_tables where schemaname = 'public' and not rowsecurity),
@@ -36,6 +36,12 @@ select ok(
 select ok(
   not has_function_privilege('anon', 'public.rate_limit_hit(text, integer, integer)', 'execute'),
   'anon no puede ejecutar rate_limit_hit'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.move_occurrence_to_tomorrow(uuid)', 'execute')
+    and has_function_privilege('authenticated', 'public.move_occurrence_to_tomorrow(uuid)', 'execute'),
+  'move_occurrence_to_tomorrow: solo authenticated puede ejecutarla'
 );
 
 select * from finish();

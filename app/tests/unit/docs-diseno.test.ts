@@ -94,7 +94,8 @@ describe("persona-cuidada.md (F12)", () => {
     expect(doc).toContain(
       "Sole no reemplaza a un servicio de emergencia y no puede garantizar que un aviso llegue.",
     );
-    expect(doc).toContain("[VERIFICAR");
+    expect(doc).toContain("131 (SAMU)");
+    expect(doc).toContain("minsal.cl");
   });
 });
 

@@ -232,6 +232,67 @@ describe("updateReminder y deleteReminder", () => {
     ).toBe("Enalapril");
   });
 
+  it("el detalle (dónde, quién va, qué llevar, nota) se guarda cifrado y vuelve legible; en un remedio no se guarda", async () => {
+    const details = {
+      place: "Cesfam, sala 4",
+      companion: "La acompaña Andrés",
+      bring: "Carnet y la libreta de controles",
+      note: "Preguntar por la hora del próximo control.",
+    };
+    const errand = await createReminder(
+      caregiver.client,
+      caregiver.userId,
+      circleId,
+      {
+        kind: "appointment",
+        title: "Control en el Cesfam",
+        rule: {
+          freq: "once",
+          date: "2026-12-01",
+          times: ["11:30"],
+          startDate: "2026-12-01",
+        },
+        ...details,
+      },
+    );
+    if (!errand.ok) {
+      throw new Error("no se creó el control");
+    }
+    const row = await rawRow(errand.data.id);
+    for (const column of [
+      "place_enc",
+      "companion_enc",
+      "bring_enc",
+      "note_enc",
+    ] as const) {
+      expect(row[column]).toMatch(/^v\d+\./);
+      expect(row[column]).not.toContain("Cesfam");
+    }
+    expect(await getReminder(caregiver.client, errand.data.id)).toMatchObject(
+      details,
+    );
+
+    const medicine = await createReminder(
+      caregiver.client,
+      caregiver.userId,
+      circleId,
+      {
+        ...MEDICATION,
+        ...details,
+      },
+    );
+    if (!medicine.ok) {
+      throw new Error("no se creó el remedio");
+    }
+    const medRow = await rawRow(medicine.data.id);
+    expect([
+      medRow.place_enc,
+      medRow.companion_enc,
+      medRow.bring_enc,
+      medRow.note_enc,
+    ]).toEqual([null, null, null, null]);
+  });
+
   it("un familiar no puede editar ni borrar: forbidden; una ajena: not_found", async () => {
     const created = await createReminder(
       caregiver.client,

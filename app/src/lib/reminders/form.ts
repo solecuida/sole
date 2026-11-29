@@ -45,6 +45,10 @@ export const reminderFormSchema = z
     importance: z.enum(IMPORTANCES),
     medName: z.string().max(120, "El nombre es muy largo."),
     medInstructions: z.string().max(300, "La indicación es muy larga."),
+    place: z.string().max(160, "El lugar es muy largo."),
+    companion: z.string().max(120, "Este texto es muy largo."),
+    bring: z.string().max(200, "Este texto es muy largo."),
+    note: z.string().max(500, "La nota es muy larga."),
     freq: z.enum(FREQUENCIES),
     date: z.string(),
     weekdays: z.array(z.string()),
@@ -96,6 +100,10 @@ export function defaultFormValues(startDate: string): ReminderFormValues {
     importance: "normal",
     medName: "",
     medInstructions: "",
+    place: "",
+    companion: "",
+    bring: "",
+    note: "",
     freq: "daily",
     date: startDate,
     weekdays: [],
@@ -118,6 +126,10 @@ export interface StoredReminder {
   importance: ReminderFormValues["importance"];
   medName: string | null;
   medInstructions: string | null;
+  place: string | null;
+  companion: string | null;
+  bring: string | null;
+  note: string | null;
   rule: Record<string, unknown> & {
     freq: string;
     times: string[];
@@ -141,6 +153,10 @@ export function formValuesFromStored(
     importance: stored.importance,
     medName: stored.medName ?? "",
     medInstructions: stored.medInstructions ?? "",
+    place: stored.place ?? "",
+    companion: stored.companion ?? "",
+    bring: stored.bring ?? "",
+    note: stored.note ?? "",
     freq: FREQUENCIES.includes(rule.freq as Frequency)
       ? (rule.freq as Frequency)
       : "daily",
@@ -197,6 +213,10 @@ export function toReminderInput(values: ReminderFormValues) {
     importance: values.importance,
     medName: isMedication ? values.medName.trim() : "",
     medInstructions: isMedication ? values.medInstructions.trim() : "",
+    place: isMedication ? "" : values.place.trim(),
+    companion: isMedication ? "" : values.companion.trim(),
+    bring: isMedication ? "" : values.bring.trim(),
+    note: isMedication ? "" : values.note.trim(),
     rule,
     advanceDays: KINDS_WITH_ADVANCE.includes(values.kind)
       ? values.advance.map(Number).sort((a, b) => b - a)

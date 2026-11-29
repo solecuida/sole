@@ -114,6 +114,13 @@ Estas tres son del formulario de contacto de la web (`solecuida.com`) y solo se 
 - [ ] `WEB_CONTACT_SUPABASE_SECRET_KEY`: del mismo panel, API Keys, la clave secreta de `sole-web`. Es secreta y nunca llega al navegador.
 - [ ] `WEB_ALLOWED_ORIGINS`: escribe a mano `https://solecuida.com,https://www.solecuida.com` (sin espacios). No es un secreto.
 
+### Pasar el formulario de la web a la app (después del primer despliegue)
+
+Hoy el formulario de `solecuida.com` sigue escribiendo directo en `sole-web`, para no caerse antes de que exista la app. Cuando `https://app.solecuida.com/api/health` responda, se cambia de camino:
+
+- [ ] En `web/assets/config.js`: pon `contactEndpoint: "https://app.solecuida.com/api/web/contact"` y en `turnstileSiteKey` la «Site Key» de Turnstile (es pública). Borra las líneas `supabaseUrl` y `supabaseKey`. Pídele a Claude que haga este cambio y lo publique. Cómo saber que quedó bien: en `solecuida.com/contacto.html` aparece la casilla de verificación de Cloudflare y un envío de prueba llega a la tabla `contactos` de `sole-web`.
+- [ ] En el panel de `sole-web` (SQL Editor), retira la política que deja insertar sin sesión en `contactos`. Pide el comando exacto a Claude y revísalo antes de correrlo `[VERIFICAR]` el nombre de la política. Cómo saber que quedó bien: un envío directo con la clave publishable responde error, y uno desde el formulario sigue llegando.
+
 ### Revisar que está todo
 
 - [ ] Vercel → Project → Settings → Environment Variables: cuenta 20 nombres de producción (todos los de `app/.env.example` salvo `FIELD_ENCRYPTION_KEY_PREVIOUS`). Cómo saber que quedó bien: los 20 aparecen con valor oculto y ninguno sin ambiente Production.
@@ -260,6 +267,7 @@ El detalle completo está en `docs/mantenimiento.md`, secciones `## Respaldar y 
 - [ ] Instala `age` y crea tu par de claves, siguiendo `## Respaldar y restaurar`, «Dejar el respaldo configurado», pasos 1 a 3. Guarda `clave.txt` (la clave privada) fuera de línea y en dos lugares, por ejemplo un pendrive y tu gestor de contraseñas. Cómo saber que quedó bien: `age --version` muestra un número y tienes `clave.txt` guardado en dos lugares. Nunca la subas al repositorio.
 - [ ] En GitHub → Settings → Secrets and variables → Actions → New repository secret, crea `AGE_PUBLIC_KEY` y pega la clave pública (la línea que empieza con `age1`). Cómo saber que quedó bien: el nombre está en la lista de secretos.
 - [ ] Crea el secreto `SUPABASE_DB_URL` en el mismo lugar. Su valor es la dirección de conexión de la base de producción: se copia del panel de Supabase, botón «Connect» (`[VERIFICAR]`), y se reemplaza `[YOUR-PASSWORD]` por la contraseña de la base. Cómo saber que quedó bien: el nombre está en la lista de secretos.
+- [ ] Si pausaste el flujo `backup` antes del lanzamiento (fallaba todos los días por falta de estos dos secretos), reactívalo: GitHub → Actions → `backup` → «Enable workflow», o en la terminal `gh workflow enable backup -R solecuida/sole`. Cómo saber que quedó bien: `backup` ya no aparece como «Disabled» en la lista de flujos.
 - [ ] Corre el primer respaldo a mano: GitHub → pestaña Actions → flujo `backup` → «Run workflow». Cómo saber que quedó bien: la ejecución termina en verde y, al entrar a ella, en Artifacts aparece `respaldo-cifrado` con un archivo `.age`. Nunca debe haber un archivo `.sql` sin cifrar.
 - [ ] Haz el simulacro de restauración, siguiendo `## Simulacro de restauración` de `docs/mantenimiento.md`, pasos 1 a 7. Se restaura en tu Supabase local (Docker abierto), nunca sobre producción. Cómo saber que quedó bien: los tres conteos del paso 6 son parecidos a los de producción. Anota la fecha del simulacro en `PENDIENTES.md`.
 - [ ] Confirma que el respaldo diario seguirá corriendo: el flujo `backup` queda activo en Actions y aparece con ejecuciones diarias. Qué respalda el plan gratuito de Supabase por su cuenta es `[VERIFICAR]` en https://supabase.com/pricing.

@@ -1,6 +1,6 @@
 # OWASP Top 10: control o prueba por cada riesgo
 
-Una sección por riesgo, con el control que lo cubre y la prueba que lo demuestra. Los nombres siguen la lista de 2021; **edición vigente `[VERIFICAR edición]`** en https://owasp.org/www-project-top-ten/ (si la edición vigente cambió nombres o el orden, se renumera y se revisa cada sección).
+Una sección por riesgo, con el control que lo cubre y la prueba que lo demuestra. Los nombres siguen la lista de 2021; **la edición vigente es la de 2025** (fuente: https://owasp.org/www-project-top-ten/, verificado 2026-11-27). Esta lista sigue los nombres y el orden de 2021, así que hay que renumerarla y revisar cada sección contra https://top10.owasp.org/2025 (A01 Control de acceso roto, A02 Configuración de seguridad incorrecta, A03 Fallas en la cadena de suministro de software, A04 Fallas criptográficas, A05 Inyección, A06 Diseño inseguro, A07 Fallas de autenticación, A08 Fallas de integridad de software o datos, A09 Fallas de registro y alertas de seguridad, A10 Mal manejo de condiciones excepcionales).
 
 Cada sección dice qué está comprobado y qué queda pendiente. Lo que solo se comprueba con el sistema desplegado va como "Lista de lanzamiento".
 

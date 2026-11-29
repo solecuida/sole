@@ -1768,7 +1768,7 @@
       "web/favicon.svg",
       "app/tests/unit/web-site.test.ts"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T2",
@@ -1798,7 +1798,7 @@
       "web/llms.txt",
       "web/404.html"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T3",
@@ -1825,7 +1825,7 @@
       "web/sitemap.xml",
       "app/tests/unit/web-site.test.ts"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T4",
@@ -1859,7 +1859,7 @@
       "app/src/app/api/web/contact/route.ts",
       "app/tests/unit/web-contact-route.test.ts"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T5",
@@ -1886,7 +1886,7 @@
       "alianzas/plantillas/centro-salud.md",
       "alianzas/plantillas/agrupacion-cuidadoras.md"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T6",
@@ -1913,7 +1913,7 @@
       "alianzas/kit-piloto.md",
       "alianzas/pauta-entrevistas.md"
     ],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E10-T1",

@@ -75,33 +75,40 @@ Next.js 16 (App Router) · TypeScript 6 · Tailwind CSS 4 · componentes propios
 
 ## Sistema de diseño
 
-Tokens en `src/app/globals.css` (claro en `:root`, oscuro en `@media (prefers-color-scheme: dark)`). Componentes usan nombres de token (`bg-primary`, `text-fg`), nunca hex.
+Sistema **Verde**, fijado en `design.md` (raíz del repo): es la regla para la app y la web, y gana sobre cualquier otra indicación de diseño. Tokens en `src/app/globals.css` (claro en `:root`, oscuro en `@media (prefers-color-scheme: dark)`) y `src/lib/design/tokens.ts`. Componentes usan nombres de token (`bg-primary`, `text-fg`), nunca hex.
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `--background` | `#faf6ef` | `#16120e` | fondo de página |
-| `--surface` | `#f4ede1` | `#1e1913` | tarjetas, paneles, diálogos |
-| `--fg` | `#241f1a` | `#f0e8dc` | texto |
-| `--fg-muted` | `#5f5548` | `#b6a894` | texto secundario |
-| `--fg-subtle` | `#726556` | `#9c8e7c` | pistas, metadatos |
-| `--primary` | `#9c5b34` | `#dc9264` | botón principal, enlaces |
-| `--primary-fg` | `#ffffff` | `#16120e` | texto sobre primario |
-| `--primary-hover` | `#84492a` | `#eaad84` | hover del botón principal, con `--primary-fg` encima |
-| `--border` | `#e3d9c9` | `#322a20` | divisores decorativos |
-| `--border-strong` | `#726556` | `#9c8e7c` | bordes de campos y controles (≥ 3:1) |
-| `--focus` | `#9c5b34` | `#dc9264` | anillo de foco, 3 px |
-| `--success` / `--success-bg` | `#2f6b3a` / `#e6f1e7` | `#86c793` / `#1b2a1d` | confirmaciones |
-| `--warning` / `--warning-bg` | `#7a5200` / `#f8ecd2` | `#e5b764` / `#2c2414` | atención |
-| `--danger` / `--danger-bg` | `#a3312b` / `#f8e3e0` | `#f2958a` / `#2f1b18` | errores, borrar, emergencia |
-| `--info` / `--info-bg` | `#2b5a86` / `#e2ecf5` | `#93bde8` / `#18232f` | información |
+| `--background` | `#f4f8f1` | `#0f1712` | fondo de página |
+| `--surface` | `#dfedd9` | `#17221c` | bloques suaves, paneles |
+| `--surface-raised` | `#ffffff` | `#212e26` | tarjetas sobre `surface`, filas de tarea, campos |
+| `--fg` | `#041b0f` | `#ebf1e6` | títulos y texto principal |
+| `--fg-body` | `#193124` | `#d2dbce` | texto corrido |
+| `--fg-muted` | `#3e5345` | `#b6c2b3` | texto secundario |
+| `--fg-subtle` | `#516356` | `#9ba99b` | pistas, metadatos |
+| `--primary` | `#004b2a` | `#7cd591` | botón principal, enlaces |
+| `--primary-fg` | `#f7faf1` | `#0f1712` | texto sobre primario |
+| `--primary-hover` | `#00391d` | `#9ee6a0` | hover del botón principal, con `--primary-fg` encima |
+| `--accent` / `--accent-fg` | `#b0e562` / `#041b0f` | `#b4e373` / `#0f1712` | verde lima: «Listo», íconos destacados |
+| `--band` / `--band-fg` | `#002a16` / `#f4f8f1` | `#0e2b1b` / `#ebf1e6` | bandas verde profundo |
+| `--border` | `#ccd9c5` | `#2f3c34` | divisores decorativos |
+| `--border-strong` | `#5c6e61` | `#829184` | bordes de campos y controles (≥ 3:1) |
+| `--focus` | `#004b2a` | `#b4e373` | anillo de foco, 3 px |
+| `--success` / `--success-bg` | `#0b5d2a` / `#d1f0c1` | `#7cd591` / `#1c3422` | hecho, confirmaciones |
+| `--warning` / `--warning-bg` | `#7e4f04` / `#fae6bb` | `#edbb64` / `#3c2e14` | atención |
+| `--danger` / `--danger-bg` | `#a12721` / `#ffdedb` | `#f49286` / `#462623` | errores, borrar, emergencia |
+| `--info` / `--info-bg` | `#1a5b82` / `#d6ecf9` | `#88bfe6` / `#1d3343` | información |
 
-- **Tipo:** Atkinson Hyperlegible (`next/font/google`, 400 y 700). Base 18 px (`html { font-size: 112.5% }`); escala 18 / 20 / 24 / 30 / 36 px; interlineado 1.5.
+Tintes por tipo de tarea y momento del día (`--t-lime`, `--t-blue`, `--t-peach`, `--t-sand`, `--t-lilac`, `--t-morning`, `--t-afternoon`, `--t-night`): valores en `design.md`, siempre con `--fg` encima.
+
+- **Tipo:** Gabarito (`next/font/google`, 400, 700 y 800). Base 18 px (`html { font-size: 112.5% }`); escala 18 / 20 / 24 / 30 / 36 px; interlineado 1.5. Títulos en 800.
 - **Espaciado:** base 4 px — 4, 8, 12, 16, 24, 32, 48. **Toques:** mínimo 48 × 48 px.
-- **Radios:** 12 px botones y campos, 16 px tarjetas, completo para insignias.
-- **Elevación:** plana; bordes `--border`. Solo los diálogos llevan sombra `0 8px 24px rgb(0 0 0 / 0.18)`.
+- **Radios:** completo (píldora) botones, chips e insignias; 12 px campos e íconos; 20 px filas de tarea; 24 px tarjetas; 32 px bloques grandes.
+- **Elevación:** plana; los bloques se separan por color. Solo diálogos y avisos flotantes llevan sombra `0 8px 24px rgb(0 0 0 / 0.18)`, y solo en claro (en oscuro, un anillo de 1 px `--border-strong`).
 - **Movimiento:** 150 ms `ease-out`, solo `opacity` y `transform`; con `prefers-reduced-motion: reduce`, nada se anima.
-- **Diseño:** móvil primero; ancho de contenido máx. 40rem; F12 (persona cuidada) con títulos ≥ 28 px y uno o dos botones por pantalla.
-- **Logo:** cuadrado redondeado `--primary` con una "S" `--background` (el de la web). No se usa la estética de carta de la web.
+- **Diseño:** móvil primero, por bloques redondeados; ancho de contenido máx. 40rem; F12 (persona cuidada) con títulos ≥ 28 px y uno o dos botones por pantalla.
+- **Imágenes:** nada de fotos reales. Íconos por tipo de tarea y la casa dibujada en formas planas de la paleta.
+- **Logo:** círculo `--primary` con una «S» `--primary-fg` en Gabarito 800 (el mismo en la web).
 
 ## Variables de entorno
 
@@ -124,7 +131,7 @@ Léelas antes de tocar esa área (se cargan solas al editar esos archivos):
 
 1. **RLS en toda tabla de `public` y prueba de aislamiento por rol** para cada tabla nueva. La interfaz nunca es la barrera de seguridad.
 2. **La clave secreta de Supabase, `FIELD_ENCRYPTION_KEY`, `CRON_SECRET`, `VAPID_PRIVATE_KEY` e `IP_HASH_SECRET` solo en el servidor**; jamás en una variable `NEXT_PUBLIC_*`, un log, un evento o Sentry.
-3. **Notas de bitácora, nombre e indicación de medicamentos y notas de contactos van cifrados** con `src/lib/crypto/field.ts`. Nunca en un aviso push.
+3. **Notas de bitácora, nombre e indicación de medicamentos, detalle de recordatorios (dónde, quién va, qué llevar, nota) y notas de contactos van cifrados** con `src/lib/crypto/field.ts`. Nunca en un aviso push.
 4. **Sin datos clínicos** (diagnósticos, dosis, escalas, alergias) y **sin consejo médico** en ningún texto.
 5. **La tía Sole está viva**: nada puede sugerir lo contrario ("en memoria" está prohibido).
 6. Nunca se versionan secretos, `.env*` con valores ni build generado; nunca se edita a mano una migración ya aplicada ni `database.types.ts`.

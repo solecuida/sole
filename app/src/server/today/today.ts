@@ -41,7 +41,25 @@ export interface TodayItem {
   snoozedUntil: string | null;
   /** Nombre e indicación del medicamento, ya descifrados. Nunca sale del servidor hacia un aviso. */
   detail: string | null;
+  /** Se puede pasar a mañana: es de una sola vez y no es un remedio. */
+  movable: boolean;
+  /** Dónde, quién va, qué llevar y nota, ya descifrados. Nunca van a un aviso ni a la copia sin conexión. */
+  facts: TodayFacts;
 }
+
+export interface TodayFacts {
+  place: string | null;
+  companion: string | null;
+  bring: string | null;
+  note: string | null;
+}
+
+const NO_FACTS: TodayFacts = {
+  place: null,
+  companion: null,
+  bring: null,
+  note: null,
+};
 
 export interface UpcomingItem {
   reminderId: string;
@@ -57,6 +75,12 @@ export interface Progress {
   total: number;
 }
 
+/** Lo hecho sobre lo que había en un día de la semana (lunes a domingo). */
+export interface DayProgress extends Progress {
+  /** Día local `YYYY-MM-DD`. */
+  date: string;
+}
+
 export interface TodayData {
   circleId: string;
   caredName: string;
@@ -65,7 +89,7 @@ export interface TodayData {
   localDate: string;
   groups: Record<Enums["importance"], TodayItem[]>;
   upcoming: UpcomingItem[];
-  progress: { day: Progress; week: Progress };
+  progress: { day: Progress; week: Progress & { days: DayProgress[] } };
 }
 
 function dayOffset(date: string, days: number): string {
@@ -84,6 +108,19 @@ function mondayOf(date: string): string {
 
 function clock(instant: string, tz: string): string {
   return format(new TZDate(new Date(instant), tz), "HH:mm");
+}
+
+/** Un campo cifrado legible, o null si no está o no se puede leer. */
+function readable(value: string | null, context: string): string | null {
+  if (!value) {
+    return null;
+  }
+  try {
+    return decryptField(value, context);
+  } catch {
+    // Un campo ilegible se omite: no puede botar "Hoy".
+    return null;
+  }
 }
 
 function medDetail(name: string | null, instructions: string | null) {
@@ -136,7 +173,7 @@ export async function getToday(
     client
       .from("reminder_occurrences")
       .select(
-        "id, reminder_id, event_at, status, not_done_reason, snoozed_until, reminder:reminders!inner(title, kind, importance, med_name_enc, med_instructions_enc)",
+        "id, reminder_id, event_at, status, not_done_reason, snoozed_until, reminder:reminders!inner(title, kind, importance, rule, med_name_enc, med_instructions_enc, place_enc, companion_enc, bring_enc, note_enc)",
       )
       .eq("circle_id", circleId)
       .eq("kind", "main")
@@ -145,7 +182,7 @@ export async function getToday(
       .limit(200),
     client
       .from("reminder_occurrences")
-      .select("status")
+      .select("status, local_date")
       .eq("circle_id", circleId)
       .eq("kind", "main")
       .gte("local_date", mondayOf(today))
@@ -186,6 +223,15 @@ export async function getToday(
         row.reminder.med_name_enc,
         row.reminder.med_instructions_enc,
       ),
+      movable:
+        row.reminder.kind !== "medication" &&
+        ruleSchema.safeParse(row.reminder.rule).data?.freq === "once",
+      facts: {
+        place: readable(row.reminder.place_enc, "reminders.place"),
+        companion: readable(row.reminder.companion_enc, "reminders.companion"),
+        bring: readable(row.reminder.bring_enc, "reminders.bring"),
+        note: readable(row.reminder.note_enc, "reminders.note"),
+      },
     };
     groups[item.importance].push(item);
   }
@@ -206,6 +252,8 @@ export async function getToday(
       notDoneReason: null,
       snoozedUntil: null,
       detail: null,
+      movable: false,
+      facts: NO_FACTS,
     });
   }
 
@@ -248,6 +296,21 @@ export async function getToday(
     localDate: today,
     groups,
     upcoming: upcoming.slice(0, 20),
-    progress: { day: count(day.data ?? []), week: count(week.data ?? []) },
+    progress: {
+      day: count(day.data ?? []),
+      week: {
+        ...count(week.data ?? []),
+        // Lunes a domingo; los días que vienen quedan en 0 de 0.
+        days: Array.from({ length: 7 }, (_, index) => {
+          const date = dayOffset(mondayOf(today), index);
+          return {
+            date,
+            ...count(
+              (week.data ?? []).filter((row) => row.local_date === date),
+            ),
+          };
+        }),
+      },
+    },
   };
 }

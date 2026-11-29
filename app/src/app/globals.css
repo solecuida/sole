@@ -3,28 +3,56 @@
 /* Variables de diseño de Sole. Mismos valores que src/lib/design/tokens.ts
    (una prueba lo exige). Los componentes usan nombres de token, nunca hex. */
 :root {
-  --background: #faf6ef;
-  --surface: #f4ede1;
-  --fg: #241f1a;
-  --fg-muted: #5f5548;
-  --fg-subtle: #726556;
-  --primary: #9c5b34;
-  --primary-fg: #ffffff;
-  --primary-hover: #84492a;
-  --border: #e3d9c9;
-  --border-strong: #726556;
-  --focus: #9c5b34;
-  --success: #2f6b3a;
-  --warning: #7a5200;
-  --danger: #a3312b;
-  --info: #2b5a86;
-  --success-bg: #e6f1e7;
-  --warning-bg: #f8ecd2;
-  --danger-bg: #f8e3e0;
-  --info-bg: #e2ecf5;
+  --background: #f4f8f1;
+  --surface: #dfedd9;
+  --surface-raised: #ffffff;
+  --fg: #041b0f;
+  --fg-body: #193124;
+  --fg-muted: #3e5345;
+  --fg-subtle: #516356;
+  --primary: #004b2a;
+  --primary-fg: #f7faf1;
+  --primary-hover: #00391d;
+  --accent: #b0e562;
+  --accent-fg: #041b0f;
+  --band: #002a16;
+  --band-fg: #f4f8f1;
+  --next-surface: #004b2a;
+  --next-fg: #f7faf1;
+  --border: #ccd9c5;
+  --border-strong: #5c6e61;
+  --focus: #004b2a;
+  --success: #0b5d2a;
+  --warning: #7e4f04;
+  --danger: #a12721;
+  --info: #1a5b82;
+  --success-bg: #d1f0c1;
+  --warning-bg: #fae6bb;
+  --danger-bg: #ffdedb;
+  --info-bg: #d6ecf9;
+  --t-lime: #d8f3ba;
+  --t-blue: #c7e7f7;
+  --t-peach: #ffdcc8;
+  --t-sand: #f3e7ce;
+  --t-lilac: #e8e0f9;
+  --t-morning: #e0f4c9;
+  --t-afternoon: #ffdfd0;
+  --t-night: #cfebec;
+  --scene-sky-morning: #c7e7f7;
+  --scene-sky-afternoon: #ffdfd0;
+  --scene-sky-night: #1f2d4c;
+  --scene-sun: #f7cc4b;
+  --scene-moon: #ede5c7;
+  --scene-roof: #b36139;
+  --scene-wall: #ffffff;
+  --scene-window: #f6d476;
+  --scene-grass: #a4d76a;
+  --scene-tree: #15632f;
+  --scene-door: #004b2a;
 
   --radius-control: 0.75rem;
-  --radius-card: 1rem;
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
   --shadow-dialog: 0 8px 24px rgb(0 0 0 / 0.18);
   --content-width: 40rem;
   color-scheme: light;
@@ -32,25 +60,54 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #16120e;
-    --surface: #1e1913;
-    --fg: #f0e8dc;
-    --fg-muted: #b6a894;
-    --fg-subtle: #9c8e7c;
-    --primary: #dc9264;
-    --primary-fg: #16120e;
-    --primary-hover: #eaad84;
-    --border: #322a20;
-    --border-strong: #9c8e7c;
-    --focus: #dc9264;
-    --success: #86c793;
-    --warning: #e5b764;
-    --danger: #f2958a;
-    --info: #93bde8;
-    --success-bg: #1b2a1d;
-    --warning-bg: #2c2414;
-    --danger-bg: #2f1b18;
-    --info-bg: #18232f;
+    --background: #0f1712;
+    --surface: #17221c;
+    --surface-raised: #212e26;
+    --fg: #ebf1e6;
+    --fg-body: #d2dbce;
+    --fg-muted: #b6c2b3;
+    --fg-subtle: #9ba99b;
+    --primary: #7cd591;
+    --primary-fg: #0f1712;
+    --primary-hover: #9ee6a0;
+    --accent: #b4e373;
+    --accent-fg: #0f1712;
+    --band: #0e2b1b;
+    --band-fg: #ebf1e6;
+    --next-surface: #0e2b1b;
+    --next-fg: #ebf1e6;
+    --border: #2f3c34;
+    --border-strong: #829184;
+    --focus: #b4e373;
+    --success: #7cd591;
+    --warning: #edbb64;
+    --danger: #f49286;
+    --info: #88bfe6;
+    --success-bg: #1c3422;
+    --warning-bg: #3c2e14;
+    --danger-bg: #462623;
+    --info-bg: #1d3343;
+    --t-lime: #31401d;
+    --t-blue: #223b4a;
+    --t-peach: #4b3122;
+    --t-sand: #3f3726;
+    --t-lilac: #3b3448;
+    --t-morning: #303d20;
+    --t-afternoon: #4a3127;
+    --t-night: #213d42;
+    --scene-sky-morning: #223b4a;
+    --scene-sky-afternoon: #4a3127;
+    --scene-sky-night: #1f2d4c;
+    --scene-sun: #edbb64;
+    --scene-moon: #ede5c7;
+    --scene-roof: #77432b;
+    --scene-wall: #3f4b44;
+    --scene-window: #f1c45e;
+    --scene-grass: #1f4127;
+    --scene-tree: #397949;
+    --scene-door: #0c2518;
+    /* En oscuro no hay sombras: los diálogos llevan un anillo. */
+    --shadow-dialog: 0 0 0 1px var(--border-strong);
     color-scheme: dark;
   }
 }
@@ -58,12 +115,20 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-fg: var(--fg);
+  --color-fg-body: var(--fg-body);
   --color-fg-muted: var(--fg-muted);
   --color-fg-subtle: var(--fg-subtle);
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
   --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-band: var(--band);
+  --color-band-fg: var(--band-fg);
+  --color-next-surface: var(--next-surface);
+  --color-next-fg: var(--next-fg);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-focus: var(--focus);
@@ -75,14 +140,34 @@
   --color-warning-bg: var(--warning-bg);
   --color-danger-bg: var(--danger-bg);
   --color-info-bg: var(--info-bg);
+  --color-t-lime: var(--t-lime);
+  --color-t-blue: var(--t-blue);
+  --color-t-peach: var(--t-peach);
+  --color-t-sand: var(--t-sand);
+  --color-t-lilac: var(--t-lilac);
+  --color-t-morning: var(--t-morning);
+  --color-t-afternoon: var(--t-afternoon);
+  --color-t-night: var(--t-night);
+  --color-scene-sky-morning: var(--scene-sky-morning);
+  --color-scene-sky-afternoon: var(--scene-sky-afternoon);
+  --color-scene-sky-night: var(--scene-sky-night);
+  --color-scene-sun: var(--scene-sun);
+  --color-scene-moon: var(--scene-moon);
+  --color-scene-roof: var(--scene-roof);
+  --color-scene-wall: var(--scene-wall);
+  --color-scene-window: var(--scene-window);
+  --color-scene-grass: var(--scene-grass);
+  --color-scene-tree: var(--scene-tree);
+  --color-scene-door: var(--scene-door);
 
   --font-sans:
-    var(--font-atkinson), system-ui, -apple-system, "Segoe UI", Roboto,
+    var(--font-gabarito), system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
   --font-mono: ui-monospace, monospace;
 
   --radius-control: var(--radius-control);
   --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
   --shadow-dialog: var(--shadow-dialog);
   --container-content: var(--content-width);
 }

@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
+import { OccurrenceHeader } from "@/components/today/occurrence-header";
+import { statusText } from "@/components/today/status-text";
 import { Button } from "@/components/ui/button";
 import { enqueueMark } from "@/lib/offline/outbox";
 import {
@@ -11,6 +13,7 @@ import {
   REASON_LABELS,
   SNOOZE_OPTIONS,
   sendMark,
+  sendMove,
 } from "@/lib/today/mark";
 
 export interface OccurrenceItemData {
@@ -22,35 +25,46 @@ export interface OccurrenceItemData {
   notDoneReason: string | null;
   snoozedUntil: string | null;
   detail: string | null;
+  /** Se puede pasar a mañana (de una sola vez y no es remedio). */
+  movable?: boolean;
+  /** Dónde, quién va, qué llevar y nota. No viene en la copia sin conexión. */
+  facts?: {
+    place: string | null;
+    companion: string | null;
+    bring: string | null;
+    note: string | null;
+  };
 }
 
 type Panel = "actions" | "reasons" | "snooze";
 
-function statusText(
-  status: OccurrenceItemData["status"],
-  item: OccurrenceItemData,
-  reason: string | null,
-): string | null {
-  switch (status) {
-    case "done":
-      return "Hecho ✓";
-    case "not_done": {
-      const label = REASON_LABELS[reason as NotDoneReason];
-      return label ? `No se hizo · ${label}` : "No se hizo";
-    }
-    case "snoozed":
-      return item.snoozedUntil
-        ? `Pospuesto hasta las ${item.snoozedUntil}`
-        : "Pospuesto";
-    case "skipped":
-      return "No aplica";
-    default:
-      return null;
-  }
+/** Avisa a la página que se guardó una marca (lo escucha MarkToast). */
+export const MARKED_EVENT = "sole:marked";
+
+export interface OccurrenceItemProps {
+  item: OccurrenceItemData;
+  /** El ícono del tipo de tarea, a la izquierda del título. */
+  leading?: ReactNode;
+  /** Etiqueta junto a la hora, por ejemplo «Importante». */
+  badge?: string;
+  /** Línea bajo el título, por ejemplo «Era a las 8:00». */
+  note?: string;
+  /** Título de la tarjeta, por ejemplo «Lo siguiente, en 40 minutos». */
+  heading?: string;
+  /** "next": la tarjeta verde de «Lo siguiente». */
+  tone?: "default" | "next";
 }
 
 /** Un ítem de "Hoy": se resuelve con un toque y se puede corregir. */
-export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
+export function OccurrenceItem({
+  item,
+  leading,
+  badge,
+  note,
+  heading,
+  tone = "default",
+}: OccurrenceItemProps) {
+  const onNext = tone === "next";
   const router = useRouter();
   const [status, setStatus] = useState(item.status);
   const [reason, setReason] = useState(item.notDoneReason);
@@ -87,6 +101,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
     const outcome = await sendMark(request);
     setBusy(false);
     if (outcome.kind === "saved") {
+      window.dispatchEvent(new Event(MARKED_EVENT));
       router.refresh();
       return;
     }
@@ -95,6 +110,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
         // Sin señal: queda guardada en el teléfono con su misma clave.
         await enqueueMark(request);
         setQueued(true);
+        window.dispatchEvent(new Event(MARKED_EVENT));
         return;
       } catch {
         // Sin IndexedDB (modo privado) no se puede guardar: se avisa abajo.
@@ -109,33 +125,54 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
     );
   }
 
+  // «Mañana» solo en lo que quedó pendiente y es de una sola vez (nunca remedios).
+  const canMove = Boolean(item.movable && note && overdue);
+
+  async function moveToTomorrow() {
+    setNotice(null);
+    setBusy(true);
+    const outcome = await sendMove(item.id);
+    setBusy(false);
+    if (outcome.kind === "saved") {
+      window.dispatchEvent(new Event(MARKED_EVENT));
+      router.refresh();
+      return;
+    }
+    setNotice(
+      outcome.kind === "offline"
+        ? "Para pasarlo a mañana se necesita conexión. Prueba de nuevo."
+        : outcome.message,
+    );
+  }
+
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-      <div className="flex flex-col gap-1">
-        <p className="text-base text-fg-muted">
-          <span className="font-bold text-fg">{item.time}</span>
-          {overdue ? (
-            <span className="ml-2 rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-sm font-bold text-warning">
-              Atrasado
-            </span>
-          ) : null}
-        </p>
-        <h3 className="text-xl font-bold">{item.title}</h3>
-        {item.detail ? (
-          <p className="text-base text-fg-muted">{item.detail}</p>
-        ) : null}
-      </div>
+    <li
+      className={
+        onNext
+          ? "flex flex-col gap-3 rounded-card bg-next-surface p-5 text-next-fg [--focus:var(--accent)]"
+          : "flex flex-col gap-3 rounded-card border border-border bg-surface-raised p-4"
+      }
+    >
+      <OccurrenceHeader
+        item={item}
+        heading={heading}
+        leading={leading}
+        badge={badge}
+        note={note}
+        onNext={onNext}
+        overdue={overdue}
+      />
 
       {resolved ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p
-            className={`text-lg font-bold ${status === "done" ? "text-success" : "text-fg-muted"}`}
+            className={`text-lg font-bold ${onNext ? "text-next-fg" : status === "done" ? "text-success" : "text-fg-muted"}`}
           >
             {statusText(status, item, reason)}
           </p>
           {status !== "skipped" ? (
             <Button
-              variant="ghost"
+              variant={onNext ? "onNext" : "ghost"}
               aria-label={`Cambiar ${item.title}`}
               onClick={() => setEditing(true)}
             >
@@ -148,6 +185,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
       {!resolved && panel === "actions" ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Button
+            variant={onNext ? "accent" : "primary"}
             pending={busy}
             aria-label={`Hecho: ${item.title}`}
             onClick={() => mark("done")}
@@ -155,19 +193,29 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
             Hecho
           </Button>
           <Button
-            variant="secondary"
+            variant={onNext ? "onNext" : "secondary"}
             aria-label={`No se hizo: ${item.title}`}
             onClick={() => setPanel("reasons")}
           >
             No se hizo
           </Button>
           <Button
-            variant="secondary"
+            variant={onNext ? "onNext" : "secondary"}
             aria-label={`Posponer: ${item.title}`}
             onClick={() => setPanel("snooze")}
           >
             Posponer
           </Button>
+          {canMove ? (
+            <Button
+              variant={onNext ? "onNext" : "secondary"}
+              pending={busy}
+              aria-label={`Pasar a mañana: ${item.title}`}
+              onClick={moveToTomorrow}
+            >
+              Mañana
+            </Button>
+          ) : null}
         </div>
       ) : null}
 
@@ -177,7 +225,7 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
           {Object.entries(REASON_LABELS).map(([value, label]) => (
             <Button
               key={value}
-              variant="secondary"
+              variant={onNext ? "onNext" : "secondary"}
               onClick={() =>
                 mark("not_done", { reason: value as NotDoneReason })
               }
@@ -185,7 +233,10 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
               {label}
             </Button>
           ))}
-          <Button variant="ghost" onClick={() => setPanel("actions")}>
+          <Button
+            variant={onNext ? "onNext" : "ghost"}
+            onClick={() => setPanel("actions")}
+          >
             Volver
           </Button>
         </fieldset>
@@ -199,13 +250,16 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
           {SNOOZE_OPTIONS.map(({ minutes, label }) => (
             <Button
               key={minutes}
-              variant="secondary"
+              variant={onNext ? "onNext" : "secondary"}
               onClick={() => mark("snoozed", { snoozeMinutes: minutes })}
             >
               {label}
             </Button>
           ))}
-          <Button variant="ghost" onClick={() => setPanel("actions")}>
+          <Button
+            variant={onNext ? "onNext" : "ghost"}
+            onClick={() => setPanel("actions")}
+          >
             Volver
           </Button>
         </fieldset>
@@ -213,12 +267,18 @@ export function OccurrenceItem({ item }: { item: OccurrenceItemData }) {
 
       <div aria-live="polite">
         {queued ? (
-          <p className="text-base text-fg-muted">
+          <p className={onNext ? "text-base" : "text-base text-fg-muted"}>
             Guardado sin conexión · se enviará cuando vuelva la señal
           </p>
         ) : null}
         {notice ? (
-          <p className="text-base font-bold text-danger">{notice}</p>
+          <p
+            className={
+              onNext ? "text-base font-bold" : "text-base font-bold text-danger"
+            }
+          >
+            {notice}
+          </p>
         ) : null}
       </div>
     </li>

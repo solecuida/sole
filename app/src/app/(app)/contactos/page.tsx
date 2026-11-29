@@ -46,7 +46,7 @@ const ERROR_KEY: Record<ContactErrorCode, string> = {
 };
 
 const linkButton =
-  "inline-flex min-h-12 items-center justify-center rounded-control border-2 px-5 py-2 text-lg font-bold no-underline";
+  "inline-flex min-h-12 items-center justify-center rounded-pill border-2 px-5 py-2 text-lg font-bold no-underline";
 
 const text = (formData: FormData, name: string) => {
   const value = formData.get(name);

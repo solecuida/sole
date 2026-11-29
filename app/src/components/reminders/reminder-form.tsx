@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { ReminderDetailsFields } from "@/components/reminders/reminder-details-fields";
 import { RepeatFields } from "@/components/reminders/repeat-fields";
 import { Button } from "@/components/ui/button";
 import { ChoiceGroup } from "@/components/ui/choice-group";
@@ -155,7 +156,9 @@ export function ReminderForm({
             {...register("medInstructions")}
           />
         </fieldset>
-      ) : null}
+      ) : (
+        <ReminderDetailsFields register={register} errors={errors} />
+      )}
 
       <ChoiceGroup
         name="importance"

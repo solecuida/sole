@@ -6,9 +6,9 @@ paths:
 
 # Sitio web
 
-- Sitio estático sin build ni dependencias; diseño de carta editorial (Fraunces, Newsreader, Courier Prime, Caveat). La app tiene otro diseño.
+- Sitio estático sin build ni dependencias; sistema Verde de `design.md` (Gabarito, bloques redondeados), el mismo de la app.
 - La tía Sole está viva y es cuidadora: nunca "en memoria". La Nonó (la mamá del fundador, fallecida) no se menciona en la app.
-- `--tinta-tenue` mantiene al menos 4.5:1 sobre `--papel` y `--papel-hueco` en ambos temas; no se aclara.
+- El texto más tenue (`--fg-subtle`) mantiene al menos 4.5:1 sobre `--background` y `--surface` en ambos temas; no se aclara.
 - No se agrega botón de WhatsApp ni ficha de Google Business.
 - Una sola llamada a la acción principal por página ("Probar Sole"), después del primer párrafo y fija en el celular.
 - Título y meta descripción únicos por página; un solo `<h1>`; JSON-LD `Organization`, `WebSite` y `FAQPage` (nunca `LocalBusiness`).

@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible } from "next/font/google";
+import { Gabarito } from "next/font/google";
 import type { ReactNode } from "react";
 import { tokens } from "@/lib/design/tokens";
 import "./globals.css";
 
-const atkinson = Atkinson_Hyperlegible({
-  weight: ["400", "700"],
+const gabarito = Gabarito({
+  weight: ["400", "700", "800"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-atkinson",
+  variable: "--font-gabarito",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export const dynamic = "force-dynamic";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-CL" className={atkinson.variable}>
+    <html lang="es-CL" className={gabarito.variable}>
       <body className="min-h-dvh antialiased">
         <a href="#contenido" className="skip-link">
           Saltar al contenido

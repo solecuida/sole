@@ -409,14 +409,14 @@ isOneToOne: false
                   ]
                 },"reminders": {
                   Row: {
-                    "active": boolean,"advance_days": (number)[],"circle_id": string,"created_at": string,"created_by": string | null,"id": string,"importance": Database["public"]['Enums']["importance"],"kind": Database["public"]['Enums']["reminder_kind"],"med_instructions_enc": string | null,"med_name_enc": string | null,"rule": NonNullable<Json>,"source": string,"title": string,"updated_at": string,"visible_to_cared": boolean
+                    "active": boolean,"advance_days": (number)[],"bring_enc": string | null,"circle_id": string,"companion_enc": string | null,"created_at": string,"created_by": string | null,"id": string,"importance": Database["public"]['Enums']["importance"],"kind": Database["public"]['Enums']["reminder_kind"],"med_instructions_enc": string | null,"med_name_enc": string | null,"note_enc": string | null,"place_enc": string | null,"rule": NonNullable<Json>,"source": string,"title": string,"updated_at": string,"visible_to_cared": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"advance_days"?: (number)[],"circle_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"importance"?: Database["public"]['Enums']["importance"],"kind": Database["public"]['Enums']["reminder_kind"],"med_instructions_enc"?: string | null,"med_name_enc"?: string | null,"rule": NonNullable<Json>,"source"?: string,"title": string,"updated_at"?: string,"visible_to_cared"?: boolean
+                    "active"?: boolean,"advance_days"?: (number)[],"bring_enc"?: string | null,"circle_id": string,"companion_enc"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"importance"?: Database["public"]['Enums']["importance"],"kind": Database["public"]['Enums']["reminder_kind"],"med_instructions_enc"?: string | null,"med_name_enc"?: string | null,"note_enc"?: string | null,"place_enc"?: string | null,"rule": NonNullable<Json>,"source"?: string,"title": string,"updated_at"?: string,"visible_to_cared"?: boolean
                   }
                   Update: {
-                    "active"?: boolean,"advance_days"?: (number)[],"circle_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"importance"?: Database["public"]['Enums']["importance"],"kind"?: Database["public"]['Enums']["reminder_kind"],"med_instructions_enc"?: string | null,"med_name_enc"?: string | null,"rule"?: NonNullable<Json>,"source"?: string,"title"?: string,"updated_at"?: string,"visible_to_cared"?: boolean
+                    "active"?: boolean,"advance_days"?: (number)[],"bring_enc"?: string | null,"circle_id"?: string,"companion_enc"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"importance"?: Database["public"]['Enums']["importance"],"kind"?: Database["public"]['Enums']["reminder_kind"],"med_instructions_enc"?: string | null,"med_name_enc"?: string | null,"note_enc"?: string | null,"place_enc"?: string | null,"rule"?: NonNullable<Json>,"source"?: string,"title"?: string,"updated_at"?: string,"visible_to_cared"?: boolean
                   }
                   Relationships: [
                     {
@@ -595,6 +595,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"move_occurrence_to_tomorrow":
+{ Args: { "p_occurrence": string }; Returns: string
+                           },
 "purge_user":
 { Args: { "p_uid": string }; Returns: undefined
                            },

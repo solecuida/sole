@@ -69,7 +69,7 @@ export function CaredItems({
                 disabled={busyId === item.id}
                 aria-busy={busyId === item.id ? "true" : undefined}
                 aria-label={`Listo: ${item.title}`}
-                className="inline-flex min-h-16 w-full items-center justify-center rounded-control border-2 border-primary bg-primary px-6 py-4 text-2xl font-bold text-primary-fg hover:border-primary-hover hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-16 w-full items-center justify-center rounded-pill border-2 border-primary bg-primary px-6 py-4 text-2xl font-bold text-primary-fg hover:border-primary-hover hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Listo
               </button>

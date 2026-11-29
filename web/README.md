@@ -14,14 +14,18 @@ Además: `404.html`, `robots.txt`, `sitemap.xml` y `assets/portada-social.png`
 (la imagen 1200×630 que se ve al compartir el link en WhatsApp o Facebook; se
 regenera con el script del scratchpad si cambia el texto de portada).
 
-Diseño: carta editorial. Fraunces (títulos), Newsreader (texto), Courier Prime
-(notas de campo y metadatos), Caveat (firma). Todo el sistema visual vive en
-`assets/estilo.css`.
+Diseño: sistema **Verde**, el mismo de la app, fijado en `design.md` (raíz del
+repo): verde bosque, verde lima, Gabarito y bloques redondeados, con modo claro y
+oscuro. Se dejó atrás el diseño de carta editorial (Fraunces, Newsreader, Courier
+Prime, Caveat); el texto de la carta se mantiene mientras se reescribe aparte.
+Nada de fotos reales: la casa dibujada y los íconos sirven hasta que haya imágenes
+y videos hechos con IA. Todo el sistema visual vive en `assets/estilo.css`, con
+los mismos valores de `design.md`.
 
 **Regla de accesibilidad:** el público son cuidadoras de 45 a 65 años, cansadas,
-en celulares de gama media. `--tinta-tenue` (notas, etiquetas, pie) debe mantener
-al menos 4.5:1 sobre `--papel` y sobre `--papel-hueco` en ambos temas. Hoy está
-en 5.25:1 y 4.86:1. Si alguna vez se aclara ese color, se rompe el mínimo.
+en celulares de gama media. Todo texto mantiene al menos 4.5:1 sobre su fondo en
+ambos temas, incluido el más tenue (`--fg-subtle`: 5.28:1 en claro y 6.66:1 en
+oscuro sobre `--surface`). Si alguna vez se aclara ese color, se rompe el mínimo.
 
 ---
 

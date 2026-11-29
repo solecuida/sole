@@ -89,7 +89,7 @@ export default function OfflinePage() {
 
       <a
         href="/hoy"
-        className="inline-flex min-h-12 items-center justify-center rounded-control border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline"
+        className="inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline"
       >
         Volver a intentar
       </a>

@@ -36,7 +36,7 @@ const PRINT_CSS = `
 `;
 
 const neutral =
-  "inline-flex min-h-12 items-center justify-center rounded-control border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline hover:bg-surface";
+  "inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-border-strong bg-background px-5 py-2 text-lg font-bold text-fg no-underline hover:bg-surface";
 
 /** El uso se anota al abrir el informe; imprimir no agrega nada más. */
 async function printed(): Promise<void> {
@@ -93,7 +93,7 @@ export default async function DoctorReportPage({
       <style>{PRINT_CSS}</style>
       <h1 className="no-print text-3xl font-bold">Informe para el médico</h1>
       <div className="no-print flex flex-col gap-3">
-        <p className="inline-flex w-fit rounded-control border-2 border-primary px-3 py-1 font-bold">
+        <p className="inline-flex w-fit rounded-pill border-2 border-primary px-3 py-1 font-bold">
           {PREMIUM_LABEL}
         </p>
         <p className="text-fg-muted">

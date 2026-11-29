@@ -77,11 +77,28 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
   await login(page, user);
 
   await expect(page.getByText("Vas 0 de 3 hoy.")).toBeVisible();
-  for (const heading of ["Importante", "Normal", "Cuando puedas"]) {
+  // El día va por hora: lo sembrado «a una hora que acaba de pasar» quedó
+  // pendiente y va en las tarjetas; lo de «cuando puedas», en su bandeja.
+  for (const heading of [/^Por hacer hoy \(2\)$/, "Cuando puedas"]) {
     await expect(
       page.getByRole("heading", { level: 2, name: heading }),
     ).toBeVisible();
   }
+  const firstCard = page
+    .getByRole("listitem")
+    .filter({ hasText: "Remedio de la mañana" });
+  await expect(firstCard).toContainText("Quedó pendiente");
+  await expect(firstCard).toContainText("Importante");
+  // Las tarjetas se recorren también con botones, no solo deslizando.
+  await expect(
+    page.getByRole("button", { name: "Tarjeta 2 de 2" }),
+  ).toBeVisible();
+  // Las tarjetas se deslizan dentro de su fila: la página no queda más ancha.
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
   await expectNoAxeViolations(page);
 
   // Marca que se pierde si la página se recarga entera.
@@ -94,8 +111,14 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
     .getByRole("listitem")
     .filter({ hasText: "Remedio de la mañana" });
   await medicine.getByRole("button", { name: /^Hecho/ }).click();
-  await expect(medicine.getByText("Hecho ✓")).toBeVisible();
+  await expect(page.getByText("Listo, quedó anotado.")).toBeVisible();
   await expect(page.getByText("Vas 1 de 3 hoy.")).toBeVisible();
+  // Lo hecho se pliega en «Hecho hoy».
+  await page.getByText(/^Hecho hoy \(\d+\)$/).click();
+  const doneFold = page.locator("details");
+  await expect(
+    doneFold.getByRole("listitem").filter({ hasText: "Remedio de la mañana" }),
+  ).toContainText("Hecho ✓");
 
   // No se hizo, con motivo
   const lunch = page.getByRole("listitem").filter({ hasText: "Almuerzo" });
@@ -105,7 +128,9 @@ test("marcar hecho, no se hizo con motivo y posponer, sin recargar la página", 
   }
   await expectNoAxeViolations(page);
   await lunch.getByRole("button", { name: "Lo rechazó" }).click();
-  await expect(lunch.getByText("No se hizo · Lo rechazó")).toBeVisible();
+  await expect(
+    doneFold.getByRole("listitem").filter({ hasText: "Almuerzo" }),
+  ).toContainText("No se hizo · Lo rechazó");
 
   // Posponer
   const walk = page.getByRole("listitem").filter({ hasText: "Caminata" });
@@ -231,4 +256,71 @@ test("aceptar la actividad del día la deja en «Cuando puedas»", async ({
   } finally {
     await admin.from("tips").update({ active: true }).in("id", ids);
   }
+});
+
+test("«Mañana» pasa al día siguiente un trámite atrasado, nunca un remedio", async ({
+  page,
+  newUser,
+  login,
+  admin,
+  expectNoAxeViolations,
+}) => {
+  const user = await newUser({ circle: true });
+  const { date, time } = recentTime();
+  for (const [title, kind] of [
+    ["Renovar la credencial", "errand"],
+    ["Antibiótico", "medication"],
+  ] as const) {
+    const { error } = await user.client.from("reminders").insert({
+      circle_id: user.circleId,
+      created_by: user.userId,
+      kind,
+      importance: "normal",
+      title,
+      rule: { freq: "once", date, times: [time], startDate: date },
+    });
+    expect(error).toBeNull();
+  }
+  await login(page, user);
+
+  const errand = page
+    .getByRole("listitem")
+    .filter({ hasText: "Renovar la credencial" });
+  const medicine = page
+    .getByRole("listitem")
+    .filter({ hasText: "Antibiótico" });
+  await expect(errand).toContainText("Quedó pendiente");
+  await expect(medicine).toContainText("Quedó pendiente");
+  await expect(
+    medicine.getByRole("button", { name: /^Pasar a mañana/ }),
+  ).toHaveCount(0);
+  await expectNoAxeViolations(page);
+
+  await errand
+    .getByRole("button", { name: "Pasar a mañana: Renovar la credencial" })
+    .click();
+  await expect(page.getByText("Listo, quedó anotado.")).toBeVisible();
+  // Sale de las tarjetas de hoy y aparece en «Próximos días».
+  await expect(
+    page
+      .getByRole("region", { name: /^Por hacer hoy/ })
+      .getByText("Renovar la credencial"),
+  ).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("region", { name: "Próximos días" })
+      .getByText("Renovar la credencial"),
+  ).toBeVisible();
+
+  const { data } = await admin
+    .from("reminders")
+    .select("title, rule")
+    .eq("circle_id", user.circleId ?? "");
+  const moved = data?.find((row) => row.title === "Renovar la credencial");
+  const tomorrow = new Date(`${date}T12:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  expect(moved?.rule).toMatchObject({
+    freq: "once",
+    date: tomorrow.toISOString().slice(0, 10),
+  });
 });

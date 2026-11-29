@@ -140,7 +140,7 @@ describe("docs de seguridad y privacidad (E6-T5 y E6-T6)", () => {
 
   it("owasp-top10: de A01 a A10, cada una con una ruta que existe", () => {
     const text = read("docs/seguridad/owasp-top10.md");
-    expect(text).toContain("[VERIFICAR edición]");
+    expect(text).toContain("la edición vigente es la de 2025");
     for (let n = 1; n <= 10; n++) {
       const id = `A${String(n).padStart(2, "0")}`;
       expect(text, id).toMatch(new RegExp(`^## ${id}\\b`, "m"));

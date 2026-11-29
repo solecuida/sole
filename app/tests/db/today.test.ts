@@ -160,6 +160,15 @@ describe("getToday", () => {
     const after = await getToday(user.client, admin, circleId, now);
     expect(after?.progress.day).toEqual({ done: 1, total: 4 });
     expect(after?.progress.week.done).toBeGreaterThanOrEqual(1);
+    // La semana, día por día: lunes a domingo, y hoy coincide con el avance del día.
+    const days = after?.progress.week.days ?? [];
+    expect(days).toHaveLength(7);
+    expect(new Date(`${days[0]?.date}T12:00:00Z`).getUTCDay()).toBe(1);
+    expect(days.find((entry) => entry.date === after?.localDate)).toEqual({
+      date: after?.localDate,
+      done: 1,
+      total: 4,
+    });
     expect(after?.groups.important[0]).toMatchObject({
       status: "done",
       overdue: false,

@@ -161,7 +161,7 @@ export default async function AdminContentPage({
               <Link
                 href={`${PATH}?tab=${item.key}`}
                 aria-current={item.key === tab ? "page" : undefined}
-                className={`inline-flex min-h-12 items-center rounded-control border-2 px-4 text-lg font-bold no-underline ${
+                className={`inline-flex min-h-12 items-center rounded-pill border-2 px-4 text-lg font-bold no-underline ${
                   item.key === tab
                     ? "border-primary bg-primary text-primary-fg"
                     : "border-border-strong bg-background text-fg hover:bg-surface"

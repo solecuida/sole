@@ -13,7 +13,7 @@ function dialable(value: unknown): string {
 }
 
 const bigButton =
-  "inline-flex min-h-16 w-full items-center justify-center rounded-control border-2 px-6 py-4 text-2xl font-bold no-underline";
+  "inline-flex min-h-16 w-full items-center justify-center rounded-pill border-2 px-6 py-4 text-2xl font-bold no-underline";
 
 /**
  * Pedir ayuda. Primero pregunta; solo "Sí, llamar" avisa a la familia y muestra

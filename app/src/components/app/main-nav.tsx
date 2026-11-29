@@ -69,7 +69,7 @@ export function TopBar({ signOut }: { signOut: ReactNode }) {
           aria-expanded={open}
           aria-controls="menu-principal"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex min-h-12 min-w-12 items-center gap-2 rounded-control border-2 border-border-strong bg-background px-4 text-lg font-bold"
+          className="inline-flex min-h-12 min-w-12 items-center gap-2 rounded-pill border-2 border-border-strong bg-background px-4 text-lg font-bold"
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           Menú

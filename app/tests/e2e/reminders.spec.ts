@@ -209,3 +209,46 @@ test("editar cambia el recordatorio y quitarlo lo saca de la lista", async ({
   expect(stored).toHaveLength(1);
   expect(stored[0]).toMatchObject({ title: "Caminata corta", active: false });
 });
+
+test("el detalle de un control (dónde, quién va, qué llevar, nota) se ve en su tarjeta de Hoy", async ({
+  page,
+  newUser,
+  login,
+  expectNoAxeViolations,
+}) => {
+  const user = await newUser({ circle: true });
+  await login(page, user);
+  await openNew(page);
+
+  await page.getByLabel("¿Qué es?").selectOption("appointment");
+  await page.getByLabel("Título").fill("Control en el Cesfam");
+  await page.getByLabel("Dónde").fill("Cesfam, sala 4");
+  await page.getByLabel("Quién va").fill("La acompaña Andrés");
+  await page.getByLabel("Qué llevar").fill("Carnet y la libreta");
+  await page.getByLabel("Nota").fill("Preguntar por el próximo control.");
+  await expect(page.getByLabel("Nombre del medicamento")).toHaveCount(0);
+  await page.getByLabel("Hora", { exact: true }).fill("23:58");
+  await expectNoAxeViolations(page);
+  await page.getByRole("button", { name: "Guardar", exact: true }).click();
+  await expect(page).toHaveURL(/\/recordatorios\?c=/);
+
+  await page.goto("/hoy");
+  // Un control diario también sale en «Próximos días»: se mira su tarjeta de hoy.
+  const card = page
+    .getByRole("region", { name: /^Por hacer hoy/ })
+    .getByRole("listitem")
+    .filter({ hasText: "Control en el Cesfam" });
+  for (const text of [
+    "Dónde",
+    "Cesfam, sala 4",
+    "Quién va",
+    "La acompaña Andrés",
+    "Qué llevar",
+    "Carnet y la libreta",
+    "Nota",
+    "Preguntar por el próximo control.",
+  ]) {
+    await expect(card).toContainText(text);
+  }
+  await expectNoAxeViolations(page);
+});

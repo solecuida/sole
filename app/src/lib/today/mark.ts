@@ -32,17 +32,18 @@ export type MarkOutcome =
   | { kind: "error"; status: number; message: string };
 
 /** Envía una marca. Nunca lanza. */
-export async function sendMark(
-  mark: MarkRequest,
-  fetchFn: typeof fetch = fetch,
+async function post(
+  url: string,
+  body: unknown,
+  fetchFn: typeof fetch,
 ): Promise<MarkOutcome> {
   let response: Response;
   try {
-    response = await fetchFn("/api/occurrences/mark", {
+    response = await fetchFn(url, {
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(mark),
+      body: JSON.stringify(body),
     });
   } catch {
     return { kind: "offline" };
@@ -60,4 +61,22 @@ export async function sendMark(
     // Respuesta sin cuerpo JSON: se usa el mensaje por defecto.
   }
   return { kind: "error", status: response.status, message };
+}
+
+export function sendMark(
+  mark: MarkRequest,
+  fetchFn: typeof fetch = fetch,
+): Promise<MarkOutcome> {
+  return post("/api/occurrences/mark", mark, fetchFn);
+}
+
+/**
+ * «Mañana»: pasa al día siguiente algo de una sola vez que quedó pendiente.
+ * Nunca se ofrece en remedios ni en lo que se repite (lo revisa la base).
+ */
+export function sendMove(
+  occurrenceId: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<MarkOutcome> {
+  return post("/api/occurrences/move", { occurrenceId }, fetchFn);
 }
