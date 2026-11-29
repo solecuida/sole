@@ -44,6 +44,7 @@ Tareas del fundador. Ninguna frena el desarrollo; todas hacen falta antes del la
 
 ## Prioridad baja
 
+- **Tiendas de apps (sin plan de ir todavía).** `docs/tiendas-de-apps.md` resume qué ya cumple Sole y qué falta, a partir del repositorio `mjmirza/app-store-compliance` (revisado el 2026-11-29; no se instaló nada). Lo barato pendiente: poner en `web/borrar-cuenta.html` los plazos de respaldos y registros, y el plazo de respuesta por correo; probar el borrado completo en un teléfono; mirar la app en horizontal ahora que gira.
 - **Advertencia de Serwist al revisar tipos.** `pnpm -C app typecheck` imprime un aviso sobre Turbopack que no afecta nada: el build y el modo desarrollo usan webpack, como pide el plano. Se puede silenciar con la variable `SERWIST_SUPPRESS_TURBOPACK_WARNING=1`.
 - **Cifra de «avisos activos» del panel.** El panel la calcula con los eventos de investigación (personas que aceptaron los avisos), no contando teléfonos suscritos: el administrador no lee esa tabla. Sirve como tendencia; el conteo exacto de suscripciones está en `/admin/limites`.
 - **Sugerencia diaria de la bitácora.** La hora se guarda en «Avisos», pero el aviso que la usa todavía no se envía; no está en ningún paso del plano. Hay que decidir si se suma al despachador.
