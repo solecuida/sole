@@ -123,16 +123,22 @@
 
       <h2>Quién más recibe datos</h2>
 
-      <p>Para que la app funcione uso servicios de otras empresas. Esto es lo que hace cada una.</p>
+      <p>Para que la app funcione uso servicios de otras empresas. No todas tocan los datos del cuidado: aquí va qué ve cada una.</p>
 
+      <h3>Las que trabajan con los datos de la app</h3>
       <ul class="compromisos">
         <li><strong>Supabase.</strong> Guarda la base de datos de la app (con los campos sensibles ya cifrados) y se encarga del ingreso. Para el formulario de este sitio usa un proyecto aparte.</li>
         <li><strong>Vercel.</strong> Aloja la app y este sitio. Por su servidor pasa todo lo que haces en la app, y entrega la medición de visitas de este sitio.</li>
-        <li><strong>Sentry.</strong> Recibe los errores técnicos para poder arreglarlos. Antes de enviarlos se les quitan los datos personales.</li>
-        <li><strong>Resend.</strong> Envía los correos de la app: el enlace para entrar y los avisos. Recibe tu correo y el contenido del mensaje.</li>
-        <li><strong>Cloudflare.</strong> Su sistema de verificación (Turnstile) comprueba que quien entra es una persona y no un robot. Recibe señales de tu navegador.</li>
-        <li><strong>Zoho.</strong> Solo atiende el correo <a href="mailto:hola@solecuida.com">hola@solecuida.com</a>. Nunca recibe datos de la app.</li>
+        <li><strong>Resend.</strong> Envía los correos de la app: el enlace para entrar y los avisos. Recibe tu correo y el contenido del mensaje, nunca notas ni remedios.</li>
       </ul>
+
+      <h3>Las que solo ven datos técnicos</h3>
+      <ul class="compromisos">
+        <li><strong>Sentry.</strong> Recibe los errores técnicos para poder arreglarlos. Antes de enviarlos se les quitan los datos personales.</li>
+        <li><strong>Cloudflare.</strong> Su sistema de verificación (Turnstile) comprueba que quien entra es una persona y no un robot. Recibe señales de tu navegador, no lo que escribes.</li>
+      </ul>
+
+      <p>Aparte está <strong>Zoho</strong>, que solo atiende el correo <a href="mailto:hola@solecuida.com">hola@solecuida.com</a>. Recibe lo que tú decidas escribirme ahí y nunca recibe datos de la app.</p>
 
       <h3>En qué país están los datos</h3>
       <!-- Nota 2026-11-27: Sentry ofrece guardar datos en EE. UU. (Iowa) o UE (Frankfurt), a elección al crear la organización (https://docs.sentry.io/organization/data-storage-location/); falta saber cuál se eligió. Resend, Vercel, Cloudflare y Zoho: sin fuente oficial leída; la región de producción es una decisión de configuración. Sigue pendiente.
