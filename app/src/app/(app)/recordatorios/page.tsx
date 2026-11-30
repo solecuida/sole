@@ -45,6 +45,11 @@ export default async function RemindersPage({
       <p className="text-fg-muted">
         Lo que Sole te recuerda de {circle.caredName}.
       </p>
+      <p className="rounded-card bg-warning-bg p-4 text-fg">
+        <strong>Sole está en prueba y puede fallar.</strong> No la uses como
+        único recordatorio de un remedio: sigue con lo que ya te funciona y usa
+        Sole al lado.
+      </p>
 
       <Link
         href={`/recordatorios/editar?c=${circle.id}`}

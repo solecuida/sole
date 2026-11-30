@@ -52,7 +52,7 @@ export default async function HomePage({
         Entrar
       </Link>
       <p className="text-base text-fg-muted">
-        Sole es un piloto. Conoce el proyecto en{" "}
+        Sole es una versión de prueba. Conoce el proyecto en{" "}
         <a href="https://solecuida.com">solecuida.com</a>.
       </p>
     </main>
