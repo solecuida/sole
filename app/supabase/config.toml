@@ -58,6 +58,10 @@ enable_confirmations = false
 subject = "Tu enlace para entrar a Sole"
 content_path = "./supabase/templates/magic-link.html"
 
+[auth.email.template.confirmation]
+subject = "Confirma tu correo para entrar a Sole"
+content_path = "./supabase/templates/confirm-signup.html"
+
 [auth.mfa]
 max_enrolled_factors = 10
 
