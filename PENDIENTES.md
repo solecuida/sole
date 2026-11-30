@@ -6,6 +6,14 @@ Estado: fase 7 (sitio web y organizaciones) cerrada en código el 2026-11-17 · 
 
 ## Prioridad alta
 
+**Condiciones del juicio del 29-11-2026** (`.court/20261129-174130/VEREDICTO.md`), en este orden:
+
+1. ✅ Respaldo diario funcionando (2026-11-30): claves `AGE_PUBLIC_KEY` y `SUPABASE_DB_URL` cargadas en GitHub; la clave privada la guarda el fundador fuera del repositorio.
+2. **Probar los avisos en teléfonos reales** siguiendo `docs/prueba-avisos-telefonos.md` (Android y iPhone, aviso de prueba y recordatorio real, también uno de la mañana). Anotar los resultados en su tabla y, cuando lleguen, actualizar el pie de «Cómo va la prueba» en `web/index.html`.
+3. ✅ Carta reescrita como invitación a probar (2026-11-30, rama `proyect/carta-invitacion-prueba`). **Falta:** leerla, unirla a `main` y comprobar que Vercel publique `solecuida.com`: el proyecto `sole_cuida` no ha publicado desde `main` desde el 13-09-2026 aunque su rama (`main`), su carpeta (`web`), su repositorio y «Ignored Build Step» están bien. Si no publica solo, lanzar el despliegue a mano y revisar el interruptor «Skip deployments when there are no changes to the root directory». En `web/organizaciones.html` solo se corrigieron las frases que decían que ya se probaba con personas reales; el resto (la sección «Sumarse al piloto» con enlace por organización) queda igual.
+4. **Escribir a 3 de las 21 organizaciones** (una agrupación de familiares y un municipio, entre ellas) para pedir una conversación, no para que compartan el enlace. Claude prepara los textos; los envía el fundador.
+5. Revisión legal: el fundador la dejó para el lanzamiento oficial (ver más abajo); el jurado la pidió antes de la primera usuaria. Opción barata: pedirla a una clínica jurídica universitaria.
+
 **Seguir `docs/lanzamiento.md`.** Es la lista del día del lanzamiento, casilla por casilla: cuentas, claves en Vercel, Supabase de producción, correo y las comprobaciones antes de abrir al público. Varios puntos de «Prioridad media» de más abajo son casillas de esa lista. El manual de uso diario es `docs/mantenimiento.md`. Nada de esto frena la construcción de las fases 6 y 7.
 
 ## Prioridad media
